@@ -1,0 +1,2190 @@
+{
+  "$schema": "../schema/apps.schema.json",
+  "schemaVersion": 1,
+  "edition": "chi2027",
+  "revision": 1,
+  "generatedAt": "2027-04-21T10:00:00+01:00",
+  "awardsAnnounced": false,
+  "apps": [
+    {
+      "id": "DX-931",
+      "name": "Wayfinder",
+      "tagline": "Step-by-step routes between rooms, with step-free options.",
+      "summary": "Directions from where you are to your next session, avoiding stairs when you ask.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nChoose a session and Wayfinder gives you directions from where you are. Turn on step-free routes to avoid stairs and escalators. Routes are saved on your phone, so they still work when the venue Wi-Fi does not.",
+      "icon": "icons/dx-931.png",
+      "url": "https://dx-931.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-931",
+        "poster": "posters/dx-931.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-931-1.png",
+          "alt": "Made-up screenshot 1 of Wayfinder: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-931-2.png",
+          "alt": "Made-up screenshot 2 of Wayfinder: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-931-3.png",
+          "alt": "Made-up screenshot 3 of Wayfinder: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Access needs"
+      ],
+      "team": {
+        "name": "Demo Team 01",
+        "country": "United Kingdom",
+        "members": [
+          {
+            "name": "Alex Example",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/alex-example"
+          },
+          {
+            "name": "Sam Testcase",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Jo Dummy",
+            "affiliation": "Example College",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-01/wayfinder",
+        "licence": "MIT",
+        "libraries": [
+          "Leaflet",
+          "Workbox"
+        ]
+      },
+      "accessibility": "Works with screen readers and large system text. Every map view also has a text list of steps.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Saved routes",
+          "handling": "On your phone only",
+          "where": "phone"
+        },
+        {
+          "item": "Step-free preference",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-932",
+      "name": "Session Swap",
+      "tagline": "Build your schedule and spot clashes before they happen.",
+      "summary": "A personal schedule that warns you when two sessions you picked overlap.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nPick sessions from the programme and Session Swap lays them out by day. When two overlap it shows both and suggests another time for one of them.",
+      "icon": "icons/dx-932.png",
+      "url": "https://dx-932.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-932",
+        "poster": "posters/dx-932.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-932-1.png",
+          "alt": "Made-up screenshot 1 of Session Swap: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-932-2.png",
+          "alt": "Made-up screenshot 2 of Session Swap: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-932-3.png",
+          "alt": "Made-up screenshot 3 of Session Swap: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "First-timers"
+      ],
+      "team": {
+        "name": "Demo Team 02",
+        "country": "Canada",
+        "members": [
+          {
+            "name": "Rin Specimen",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/rin-specimen"
+          },
+          {
+            "name": "Max Placeholder",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-02/session-swap",
+        "licence": "Apache-2.0",
+        "libraries": [
+          "Preact",
+          "date-fns"
+        ]
+      },
+      "accessibility": "The schedule is a plain list read in time order. Clash warnings are text, not colour alone.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Chosen sessions",
+          "handling": "Synced to the team’s server so you can use two devices",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-933",
+      "name": "First Day",
+      "tagline": "A guided first morning at CHI: badges, rooms and coffee.",
+      "summary": "A short checklist that walks first-time attendees through their first morning.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nFirst Day is a checklist for your first morning: where to collect your badge, how to read the programme, where the coffee is and which welcome sessions are on.",
+      "icon": "icons/dx-933.png",
+      "url": "https://dx-933.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-933",
+        "poster": "posters/dx-933.jpg",
+        "mp4": "video/dx-933.mp4",
+        "captions": "video/dx-933.vtt"
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-933-1.png",
+          "alt": "Made-up screenshot 1 of First Day: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-933-2.png",
+          "alt": "Made-up screenshot 2 of First Day: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-933-3.png",
+          "alt": "Made-up screenshot 3 of First Day: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 03",
+        "country": "Australia",
+        "members": [
+          {
+            "name": "Kit Fixture",
+            "affiliation": null,
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-03/first-day",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Single-column checklist with large tap targets. Supports dark mode and reduced motion.",
+      "ai": "No AI or LLM components.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-934",
+      "name": "Meet Halfway",
+      "tagline": "Find people who share your research interests.",
+      "summary": "Suggests people to meet based on the papers you save.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nSave a few papers you like and Meet Halfway suggests authors with similar work who are at the conference, with a session where you could catch them.",
+      "icon": "icons/dx-934.png",
+      "url": "https://dx-934.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-934",
+        "poster": "posters/dx-934.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-934-1.png",
+          "alt": "Made-up screenshot 1 of Meet Halfway: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-934-2.png",
+          "alt": "Made-up screenshot 2 of Meet Halfway: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-934-3.png",
+          "alt": "Made-up screenshot 3 of Meet Halfway: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 04",
+        "country": "Germany",
+        "members": []
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-04/meet-halfway",
+        "licence": "GPL-3.0-only",
+        "libraries": [
+          "Svelte"
+        ]
+      },
+      "accessibility": "Suggestions are cards with headings, so screen reader users can jump between people.",
+      "ai": "Uses a hosted embedding model to compare abstracts from the public programme. Your saved papers are sent to the model provider.",
+      "data": [
+        {
+          "item": "Saved papers",
+          "handling": "Sent to the model provider to find matches",
+          "where": "third-party"
+        },
+        {
+          "item": "Saved papers",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-935",
+      "name": "Poster Path",
+      "tagline": "Plan a route through the poster sessions by topic.",
+      "summary": "Orders the poster boards you care about into one walking route.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nPick the topics you care about and Poster Path orders the boards so you never double back across the hall. Mark a poster as seen or skip it and the route redraws.",
+      "icon": "icons/dx-935.png",
+      "url": "https://dx-935.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-935",
+        "poster": "posters/dx-935.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-935-1.png",
+          "alt": "Made-up screenshot 1 of Poster Path: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-935-2.png",
+          "alt": "Made-up screenshot 2 of Poster Path: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-935-3.png",
+          "alt": "Made-up screenshot 3 of Poster Path: the settings screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-935-4.png",
+          "alt": "Made-up screenshot 4 of Poster Path: the list screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-935-5.png",
+          "alt": "Made-up screenshot 5 of Poster Path: the help screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 05",
+        "country": "Japan",
+        "members": [
+          {
+            "name": "Pat Stub",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/pat-stub"
+          },
+          {
+            "name": "Lee Sample",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Dana Mockup",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Noor Demo",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/noor-demo"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-05/poster-path",
+        "licence": "MIT",
+        "libraries": [
+          "Vue",
+          "D3"
+        ]
+      },
+      "accessibility": "A list view without the map is the default with a screen reader. Large-text mode and a high-contrast floor plan.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Chosen topics and route",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-936",
+      "name": "Quiet Room",
+      "tagline": "Find calm spaces and see how busy each one is.",
+      "summary": "A map of quiet spaces with a rough guide to how full each one is.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nQuiet Room lists the calm spaces in the venue and shows how busy each one is, based on anonymous check-ins from other attendees.",
+      "icon": "icons/dx-936.png",
+      "url": "https://dx-936.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-936",
+        "poster": "posters/dx-936.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-936-1.png",
+          "alt": "Made-up screenshot 1 of Quiet Room: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-936-2.png",
+          "alt": "Made-up screenshot 2 of Quiet Room: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-936-3.png",
+          "alt": "Made-up screenshot 3 of Quiet Room: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 06",
+        "country": null,
+        "members": [
+          {
+            "name": "Ash Example",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-06/quiet-room",
+        "licence": "BSD-3-Clause",
+        "libraries": [
+          "React"
+        ]
+      },
+      "accessibility": "Busy levels are shown as words as well as colour.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Room check-ins",
+          "handling": "Sent to the team’s server without your name",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-937",
+      "name": "Caption Live",
+      "tagline": "Live captions for sessions, on your own screen.",
+      "summary": "Shows the session’s live captions on your phone, with adjustable text size.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nCaption Live shows the live captions for the session you are in on your own phone, so you can sit anywhere and set the text size you need.",
+      "icon": "icons/dx-937.png",
+      "url": "https://dx-937.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-937",
+        "poster": "posters/dx-937.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-937-1.png",
+          "alt": "Made-up screenshot 1 of Caption Live: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-937-2.png",
+          "alt": "Made-up screenshot 2 of Caption Live: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-937-3.png",
+          "alt": "Made-up screenshot 3 of Caption Live: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "First-timers"
+      ],
+      "team": {
+        "name": "Demo Team 07",
+        "country": "Brazil",
+        "members": [
+          {
+            "name": "Ari Testcase",
+            "affiliation": null,
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-07/caption-live",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Text size up to 300%. High-contrast and dyslexia-friendly display options. Captions can be paused and scrolled back.",
+      "ai": "Uses the browser’s built-in speech recognition when a session has no human captioner.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-938",
+      "name": "Lunch Table",
+      "tagline": "Join a lunch table on a topic you choose.",
+      "summary": "Sign up for a themed lunch table and meet a few people over food.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nEach day Lunch Table opens a handful of themed tables. Pick one, see who else is going and find the table by its number on the floor plan.",
+      "icon": "icons/dx-938.png",
+      "url": "https://dx-938.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-938",
+        "poster": "posters/dx-938.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-938-1.png",
+          "alt": "Made-up screenshot 1 of Lunch Table: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-938-2.png",
+          "alt": "Made-up screenshot 2 of Lunch Table: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-938-3.png",
+          "alt": "Made-up screenshot 3 of Lunch Table: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 08",
+        "country": "Netherlands",
+        "members": [
+          {
+            "name": "Remy Dummy",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/remy-dummy"
+          },
+          {
+            "name": "Toni Specimen",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Quinn Placeholder",
+            "affiliation": "Example College",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-08/lunch-table",
+        "licence": "MIT",
+        "libraries": [
+          "SvelteKit"
+        ]
+      },
+      "accessibility": "Tables are listed with the topic first. Works with screen readers and voice control.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Name and chosen table",
+          "handling": "Shown to others at your table, deleted after CHI",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-939",
+      "name": "Talk Notes",
+      "tagline": "Take notes linked to the talk you are in.",
+      "summary": "A notebook that files each note under the session you were in when you wrote it.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nOpen Talk Notes during a session and your note is filed under that talk automatically. Export everything as plain text at the end of the week.",
+      "icon": "icons/dx-939.png",
+      "url": "https://dx-939.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-939",
+        "poster": "posters/dx-939.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-939-1.png",
+          "alt": "Made-up screenshot 1 of Talk Notes: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-939-2.png",
+          "alt": "Made-up screenshot 2 of Talk Notes: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-939-3.png",
+          "alt": "Made-up screenshot 3 of Talk Notes: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Students",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 09",
+        "country": "United States",
+        "members": [
+          {
+            "name": "Sky Fixture",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/sky-fixture"
+          },
+          {
+            "name": "Robin Stub",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-09/talk-notes",
+        "licence": "MPL-2.0",
+        "libraries": [
+          "Lit",
+          "Dexie"
+        ]
+      },
+      "accessibility": "Plain text editor that works with screen readers and dictation.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Your notes",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-940",
+      "name": "Sign Assist",
+      "tagline": "Book a sign language interpreter for a session.",
+      "summary": "See which sessions have interpreters and request one for a session you plan to attend.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nSign Assist lists sessions that already have interpreters and lets you request one for any other session. You get a message when the request is confirmed.",
+      "icon": "icons/dx-940.png",
+      "url": "https://dx-940.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-940",
+        "poster": "posters/dx-940.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-940-1.png",
+          "alt": "Made-up screenshot 1 of Sign Assist: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-940-2.png",
+          "alt": "Made-up screenshot 2 of Sign Assist: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-940-3.png",
+          "alt": "Made-up screenshot 3 of Sign Assist: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs"
+      ],
+      "team": {
+        "name": "Demo Team 10",
+        "country": "Ireland",
+        "members": [
+          {
+            "name": "Jules Sample",
+            "affiliation": null,
+            "profileUrl": null
+          },
+          {
+            "name": "Morgan Mockup",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/morgan-mockup"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-10/sign-assist",
+        "licence": "MIT",
+        "libraries": [
+          "React"
+        ]
+      },
+      "accessibility": "Designed with Deaf attendees. Every video has captions and a written version.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Requests and contact email",
+          "handling": "Sent to the team’s server and the access chairs",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-941",
+      "name": "Coffee Queue",
+      "tagline": "See which coffee point has the shortest queue.",
+      "summary": "A live guide to queue lengths at each coffee point in the venue.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nAttendees tap to report the queue at a coffee point. Coffee Queue shows the latest reports so you can pick the shortest one between sessions.",
+      "icon": "icons/dx-941.png",
+      "url": "https://dx-941.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-941",
+        "poster": "posters/dx-941.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-941-1.png",
+          "alt": "Made-up screenshot 1 of Coffee Queue: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-941-2.png",
+          "alt": "Made-up screenshot 2 of Coffee Queue: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-941-3.png",
+          "alt": "Made-up screenshot 3 of Coffee Queue: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 11",
+        "country": "Spain",
+        "members": [
+          {
+            "name": "Casey Demo",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Alex Example",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Sam Testcase",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/sam-testcase"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-11/coffee-queue",
+        "licence": "MIT",
+        "libraries": [
+          "Alpine.js"
+        ]
+      },
+      "accessibility": "Queue lengths shown as words and numbers, not colour alone.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Queue reports",
+          "handling": "Sent to the team’s server without your name",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-942",
+      "name": "Slide Mirror",
+      "tagline": "Follow the speaker’s slides on your phone.",
+      "summary": "Shows the current slide of a talk on your phone, zoomed and readable from the back row.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nWhen a speaker shares their slides, Slide Mirror shows the current slide on your phone. Zoom in, or go back to a slide you missed.",
+      "icon": "icons/dx-942.png",
+      "url": "https://dx-942.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-942",
+        "poster": "posters/dx-942.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-942-1.png",
+          "alt": "Made-up screenshot 1 of Slide Mirror: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-942-2.png",
+          "alt": "Made-up screenshot 2 of Slide Mirror: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-942-3.png",
+          "alt": "Made-up screenshot 3 of Slide Mirror: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 12",
+        "country": "France",
+        "members": [
+          {
+            "name": "Jo Dummy",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          },
+          {
+            "name": "Rin Specimen",
+            "affiliation": null,
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-12/slide-mirror",
+        "licence": "Apache-2.0",
+        "libraries": [
+          "PDF.js"
+        ]
+      },
+      "accessibility": "Slides can be zoomed to 400%. Alt text from the speaker is read out when provided.",
+      "ai": "No AI or LLM components.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-943",
+      "name": "Paper Pals",
+      "tagline": "Find a buddy to explore the programme with.",
+      "summary": "Pairs first-time attendees with someone who has been to CHI before.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nTell Paper Pals your research area and you are paired with someone who has been to CHI before. Meet at the welcome reception or message through the app.",
+      "icon": "icons/dx-943.png",
+      "url": "https://dx-943.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-943",
+        "poster": "posters/dx-943.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-943-1.png",
+          "alt": "Made-up screenshot 1 of Paper Pals: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-943-2.png",
+          "alt": "Made-up screenshot 2 of Paper Pals: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-943-3.png",
+          "alt": "Made-up screenshot 3 of Paper Pals: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 13",
+        "country": "India",
+        "members": [
+          {
+            "name": "Max Placeholder",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/max-placeholder"
+          },
+          {
+            "name": "Kit Fixture",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Pat Stub",
+            "affiliation": "Example College",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-13/paper-pals",
+        "licence": "MIT",
+        "libraries": [
+          "Vue"
+        ]
+      },
+      "accessibility": "Works with screen readers. Messages support large text.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Name, research area and messages",
+          "handling": "Sent to the team’s server, deleted after CHI",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-944",
+      "name": "Rest Stop",
+      "tagline": "Find seats, water and quiet corners nearby.",
+      "summary": "A map of places to sit down, refill water and take a break.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nRest Stop marks seating, water fountains, prayer rooms and quiet corners. Filter by what you need and it lists the nearest first.",
+      "icon": "icons/dx-944.png",
+      "url": "https://dx-944.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-944",
+        "poster": "posters/dx-944.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-944-1.png",
+          "alt": "Made-up screenshot 1 of Rest Stop: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-944-2.png",
+          "alt": "Made-up screenshot 2 of Rest Stop: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-944-3.png",
+          "alt": "Made-up screenshot 3 of Rest Stop: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 14",
+        "country": "New Zealand",
+        "members": [
+          {
+            "name": "Lee Sample",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/lee-sample"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-14/rest-stop",
+        "licence": "MIT",
+        "libraries": [
+          "Leaflet"
+        ]
+      },
+      "accessibility": "Every place is in a text list as well as on the map. Distances are given in steps and metres.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Saved places",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-945",
+      "name": "Q&A Queue",
+      "tagline": "Ask a question in a session without the microphone.",
+      "summary": "Send questions to the session chair from your phone and vote on others.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nQ&A Queue lets you send a question to the session chair and vote for questions you want answered. The chair sees the most popular first.",
+      "icon": "icons/dx-945.png",
+      "url": "https://dx-945.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-945",
+        "poster": "posters/dx-945.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-945-1.png",
+          "alt": "Made-up screenshot 1 of Q&A Queue: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-945-2.png",
+          "alt": "Made-up screenshot 2 of Q&A Queue: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-945-3.png",
+          "alt": "Made-up screenshot 3 of Q&A Queue: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Access needs"
+      ],
+      "team": {
+        "name": "Demo Team 15",
+        "country": "Singapore",
+        "members": [
+          {
+            "name": "Dana Mockup",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          },
+          {
+            "name": "Noor Demo",
+            "affiliation": null,
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-15/q-a-queue",
+        "licence": "AGPL-3.0-only",
+        "libraries": [
+          "Socket.IO"
+        ]
+      },
+      "accessibility": "Lets people who cannot or prefer not to use the microphone take part.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Questions and votes",
+          "handling": "Sent to the team’s server without your name",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-946",
+      "name": "Badge Swap",
+      "tagline": "Swap contact details by tapping phones.",
+      "summary": "Exchange contact details with someone you meet, without business cards.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nShow your code and the other person scans it to save your details. You choose which details to share each time.",
+      "icon": "icons/dx-946.png",
+      "url": "https://dx-946.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-946",
+        "poster": "posters/dx-946.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-946-1.png",
+          "alt": "Made-up screenshot 1 of Badge Swap: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-946-2.png",
+          "alt": "Made-up screenshot 2 of Badge Swap: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-946-3.png",
+          "alt": "Made-up screenshot 3 of Badge Swap: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 16",
+        "country": "Sweden",
+        "members": [
+          {
+            "name": "Ash Example",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/ash-example"
+          },
+          {
+            "name": "Ari Testcase",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-16/badge-swap",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Details can also be shared by a short code read aloud.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Contacts you collect",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-947",
+      "name": "Student Hub",
+      "tagline": "Events, socials and help for student volunteers.",
+      "summary": "One place for student volunteer shifts, socials and who to ask for help.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nStudent Hub shows your volunteer shifts, the student socials and the people to contact if something goes wrong.",
+      "icon": "icons/dx-947.png",
+      "url": "https://dx-947.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-947",
+        "poster": "posters/dx-947.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-947-1.png",
+          "alt": "Made-up screenshot 1 of Student Hub: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-947-2.png",
+          "alt": "Made-up screenshot 2 of Student Hub: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-947-3.png",
+          "alt": "Made-up screenshot 3 of Student Hub: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 17",
+        "country": "South Korea",
+        "members": [
+          {
+            "name": "Remy Dummy",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Toni Specimen",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/toni-specimen"
+          },
+          {
+            "name": "Quinn Placeholder",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          },
+          {
+            "name": "Sky Fixture",
+            "affiliation": null,
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-17/student-hub",
+        "licence": "MIT",
+        "libraries": [
+          "React",
+          "Workbox"
+        ]
+      },
+      "accessibility": "Works offline and with large system text.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Your shifts",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-948",
+      "name": "Room Temp",
+      "tagline": "Tell the organisers a room is too hot or cold.",
+      "summary": "Report room comfort to the venue team in one tap.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nRoom Temp lets you tell the venue team that a room is too hot, too cold or too loud. They see reports by room and can act during the session.",
+      "icon": "icons/dx-948.png",
+      "url": "https://dx-948.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-948",
+        "poster": "posters/dx-948.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-948-1.png",
+          "alt": "Made-up screenshot 1 of Room Temp: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-948-2.png",
+          "alt": "Made-up screenshot 2 of Room Temp: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-948-3.png",
+          "alt": "Made-up screenshot 3 of Room Temp: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 18",
+        "country": "Italy",
+        "members": [
+          {
+            "name": "Robin Stub",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/robin-stub"
+          },
+          {
+            "name": "Jules Sample",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-18/room-temp",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Three large buttons and a confirmation message read by screen readers.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Comfort reports",
+          "handling": "Sent to the team’s server and the venue team without your name",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": false
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-949",
+      "name": "Plain Programme",
+      "tagline": "The programme in plain language.",
+      "summary": "Plain-language summaries of each session, so you can decide quickly what to attend.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nPlain Programme adds a two-sentence plain-language summary to each session, written to help people new to a topic decide whether to go.",
+      "icon": "icons/dx-949.png",
+      "url": "https://dx-949.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-949",
+        "poster": "posters/dx-949.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-949-1.png",
+          "alt": "Made-up screenshot 1 of Plain Programme: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-949-2.png",
+          "alt": "Made-up screenshot 2 of Plain Programme: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-949-3.png",
+          "alt": "Made-up screenshot 3 of Plain Programme: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Access needs"
+      ],
+      "team": {
+        "name": "Demo Team 19",
+        "country": "Kenya",
+        "members": [
+          {
+            "name": "Morgan Mockup",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Casey Demo",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/casey-demo"
+          },
+          {
+            "name": "Alex Example",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-19/plain-programme",
+        "licence": "CC0-1.0",
+        "libraries": []
+      },
+      "accessibility": "Short sentences and common words. Works with screen readers and text-to-speech.",
+      "ai": "Summaries were drafted with an LLM before CHI and checked by the team. Nothing is generated while you use the app.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-950",
+      "name": "Walk & Talk",
+      "tagline": "Join a walking meeting around the venue.",
+      "summary": "Organises small walking groups between sessions, with step-free routes.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nWalk & Talk posts short walks between sessions. Join one, meet at the starting point and talk on the move. Every route has a step-free version.",
+      "icon": "icons/dx-950.png",
+      "url": "https://dx-950.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-950",
+        "poster": "posters/dx-950.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-950-1.png",
+          "alt": "Made-up screenshot 1 of Walk & Talk: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-950-2.png",
+          "alt": "Made-up screenshot 2 of Walk & Talk: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-950-3.png",
+          "alt": "Made-up screenshot 3 of Walk & Talk: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 20",
+        "country": "Portugal",
+        "members": [
+          {
+            "name": "Sam Testcase",
+            "affiliation": null,
+            "profileUrl": null
+          },
+          {
+            "name": "Jo Dummy",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/jo-dummy"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-20/walk-talk",
+        "licence": "MIT",
+        "libraries": [
+          "Leaflet"
+        ]
+      },
+      "accessibility": "Step-free routes and a slow-pace option on every walk.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Name and chosen walk",
+          "handling": "Shown to others on the same walk",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-951",
+      "name": "Demo Finder",
+      "tagline": "Find interactive demos by topic and time.",
+      "summary": "A guide to the interactivity demos, sorted by topic and when they are staffed.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nDemo Finder lists the interactive demos with photos and the times their authors are there, so you can plan your visit.",
+      "icon": "icons/dx-951.png",
+      "url": "https://dx-951.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-951",
+        "poster": "posters/dx-951.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-951-1.png",
+          "alt": "Made-up screenshot 1 of Demo Finder: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-951-2.png",
+          "alt": "Made-up screenshot 2 of Demo Finder: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-951-3.png",
+          "alt": "Made-up screenshot 3 of Demo Finder: the settings screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-951-4.png",
+          "alt": "Made-up screenshot 4 of Demo Finder: the list screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Students"
+      ],
+      "team": {
+        "name": "Demo Team 21",
+        "country": "Switzerland",
+        "members": [
+          {
+            "name": "Rin Specimen",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Max Placeholder",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Kit Fixture",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/kit-fixture"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-21/demo-finder",
+        "licence": "MIT",
+        "libraries": [
+          "Astro"
+        ]
+      },
+      "accessibility": "Photos have descriptions. Works with screen readers.",
+      "ai": "No AI or LLM components.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-952",
+      "name": "Jet Lag Coach",
+      "tagline": "Adjust your sleep to Pittsburgh time.",
+      "summary": "A day-by-day plan for light, sleep and caffeine to get over jet lag.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nTell Jet Lag Coach where you are flying from and it suggests when to seek light, sleep and have coffee in the days around CHI.",
+      "icon": "icons/dx-952.png",
+      "url": "https://dx-952.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-952",
+        "poster": "posters/dx-952.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-952-1.png",
+          "alt": "Made-up screenshot 1 of Jet Lag Coach: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-952-2.png",
+          "alt": "Made-up screenshot 2 of Jet Lag Coach: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-952-3.png",
+          "alt": "Made-up screenshot 3 of Jet Lag Coach: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 22",
+        "country": "China",
+        "members": [
+          {
+            "name": "Pat Stub",
+            "affiliation": "Demo University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-22/jet-lag-coach",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Plain list of times. Notifications can be turned off.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Home city and travel dates",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-953",
+      "name": "Inclusive Map",
+      "tagline": "An accessible map of the venue.",
+      "summary": "A venue map with lifts, accessible toilets, ramps and seating marked.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nInclusive Map marks lifts, accessible toilets, ramps, seating and step-free entrances, and reports lifts that are out of service.",
+      "icon": "icons/dx-953.png",
+      "url": "https://dx-953.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-953",
+        "poster": "posters/dx-953.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-953-1.png",
+          "alt": "Made-up screenshot 1 of Inclusive Map: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-953-2.png",
+          "alt": "Made-up screenshot 2 of Inclusive Map: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-953-3.png",
+          "alt": "Made-up screenshot 3 of Inclusive Map: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs"
+      ],
+      "team": {
+        "name": "Demo Team 23",
+        "country": "Mexico",
+        "members": [
+          {
+            "name": "Lee Sample",
+            "affiliation": null,
+            "profileUrl": null
+          },
+          {
+            "name": "Dana Mockup",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/dana-mockup"
+          },
+          {
+            "name": "Noor Demo",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-23/inclusive-map",
+        "licence": "MIT",
+        "libraries": [
+          "MapLibre"
+        ]
+      },
+      "accessibility": "Every map feature is also in a searchable text list. High-contrast map style.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Problem reports",
+          "handling": "Sent to the team’s server and the venue team without your name",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-954",
+      "name": "Recap",
+      "tagline": "A daily summary of the sessions you attended.",
+      "summary": "Gathers the talks you went to each day into a short list you can share or save.",
+      "description": "Made-up app for the test version of the showcase. It does not exist.\n\nRecap builds a list of the talks you attended each day from your schedule, with links to the papers, ready to save or share with your lab.",
+      "icon": "icons/dx-954.png",
+      "url": "https://dx-954.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-954",
+        "poster": null,
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-954-1.png",
+          "alt": "Made-up screenshot 1 of Recap: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-954-2.png",
+          "alt": "Made-up screenshot 2 of Recap: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-954-3.png",
+          "alt": "Made-up screenshot 3 of Recap: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Students",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Demo Team 24",
+        "country": "Finland",
+        "members": [
+          {
+            "name": "Ash Example",
+            "affiliation": "Example College",
+            "profileUrl": null
+          },
+          {
+            "name": "Ari Testcase",
+            "affiliation": "Example Labs",
+            "profileUrl": "https://example.org/people/ari-testcase"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/demo-team-24/recap",
+        "licence": "MIT",
+        "libraries": [
+          "Preact"
+        ]
+      },
+      "accessibility": "Plain text output that works with any screen reader.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Attended sessions",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    }
+  ]
+}

@@ -11,12 +11,13 @@ npm install
 npm run dev                                 # sample fixtures, http://localhost:4321
 APPS_FILE=apps-awards.json npm run dev      # the same, after the award announcement
 npm run build && npm run check:dist         # static site in dist/, then check it
-DATA_DIR=data npm run build                 # real data (what the deploy workflow does)
+DATA_DIR=demo npm run dev                   # the fuller made-up set used for test deploys
+DATA_DIR=data npm run build                 # real data
 npm run check:data                          # validate data without building
 ```
 
-Node 22.12 or later. `node scripts/make-fixtures.mjs` regenerates the fixtures
-(needs `rsvg-convert` and `ffmpeg`).
+Node 22.12 or later. `node scripts/make-fixtures.mjs` and `node scripts/make-demo.mjs` regenerate
+`fixtures/` and `demo/` (need `rsvg-convert` and `ffmpeg`).
 
 ## Data
 
@@ -24,8 +25,12 @@ Node 22.12 or later. `node scripts/make-fixtures.mjs` regenerates the fixtures
 | --- | --- |
 | `schema/apps.schema.json` | Contract for `apps.json`. Every object is closed: a field not in the schema fails the build, so nothing private can be published by being added to the export. While `awardsAnnounced` is false, every `award` must be null. |
 | `schema/status.schema.json` | Contract for `status.json`, the live-app check results. |
-| `fixtures/` | 7 invented entries (DX-901 to DX-907, `example.com` addresses) and their media. Builds from fixtures show a "Sample data" banner and are `noindex`. |
+| `fixtures/` | 7 invented entries (DX-901 to DX-907, `example.com` addresses) and their media, with edge cases (long text, no members, a failed check, an offline app). For development. |
+| `demo/` | 24 made-up entries (DX-931 to DX-954), about the size of a real cohort, for deploying a test version. One has a failed check, one a hosted MP4 with captions. |
 | `data/` | Real data, not yet created and not committed (`.gitignore`): `apps.json`, `status.json`, `media/{icons,shots,posters,video}/`. Written by the judgekit export and merge. |
+
+Builds from `fixtures/` or `demo/` show a "Test version" banner and are
+`noindex`; builds from `data/` do not.
 
 The build validates the data (schema, duplicate IDs, missing media, icon at
 least 512 px and square) and copies `DATA_DIR/media` into the site, so the
@@ -81,9 +86,11 @@ colours, system font stack and logo come from the main site (`../web`).
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds from `data/` and publishes to GitHub
-Pages on every push to `main`. It needs a step to fetch `data/`, to be added
-with the export task. In Settings > Pages, set Source to GitHub Actions and
+`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to
+`main`. It builds from `demo/` until the repository variable `SHOWCASE_DATA`
+is set to `data`; a manual run (Actions > deploy > Run workflow) can choose
+the data and whether to show the award winners. Building from `data/` needs
+a step to fetch it, to be added with the export task. In Settings > Pages, set Source to GitHub Actions and
 the custom domain to apps.chidigitalexperience.org (a custom Actions deploy
 ignores `public/CNAME`), and point the `apps` DNS record at GitHub Pages.
 

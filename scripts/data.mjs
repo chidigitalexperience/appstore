@@ -2,7 +2,8 @@
 // src/lib/data.ts) and by `npm run check:data`. Any error stops the build.
 //
 //   DATA_DIR   folder holding apps.json, status.json (optional) and media/.
-//              Default: fixtures (the fake development entries).
+//              Default: fixtures (the fake development entries). demo is a
+//              fuller made-up set for test deploys. Both show a banner.
 //   APPS_FILE  file name inside DATA_DIR. Default: apps.json.
 //              Use apps-awards.json with the fixtures to see the award state.
 
@@ -18,7 +19,7 @@ export const ROOT = process.env.SHOWCASE_ROOT || resolve(dirname(fileURLToPath(i
 export function dataConfig() {
   const dataDir = resolve(ROOT, process.env.DATA_DIR || 'fixtures');
   const appsFile = process.env.APPS_FILE || 'apps.json';
-  return { dataDir, appsFile, isSample: basename(dataDir) === 'fixtures' };
+  return { dataDir, appsFile, isSample: ['fixtures', 'demo'].includes(basename(dataDir)) };
 }
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));

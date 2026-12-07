@@ -10,7 +10,7 @@ const { loadData, syncMedia } = await import('./scripts/data.mjs');
 const { dataDir, warnings, isSample } = loadData();
 syncMedia(dataDir);
 for (const w of warnings) console.warn(`[showcase data] warning: ${w}`);
-if (isSample) console.warn('[showcase data] using the sample fixtures, not real entries');
+if (isSample) console.warn(`[showcase data] using made-up entries from ${dataDir.split('/').pop()}/, not real ones`);
 
 export default defineConfig({
   site: 'https://apps.chidigitalexperience.org',

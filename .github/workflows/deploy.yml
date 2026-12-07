@@ -1,17 +1,23 @@
 # Build the showcase and publish it to GitHub Pages
-# (custom domain apps.chidigitalexperience.org, from public/CNAME).
+# (custom domain apps.chidigitalexperience.org, set in Settings > Pages).
 #
-# Builds from data/ (the merged judgekit export and accepted-stage form data:
-# data/apps.json, data/status.json and data/media/). It never builds from
-# fixtures/; if data/apps.json is missing, the build fails.
+# Which data it builds from:
+#   demo  (default) the made-up test set in demo/. The site shows a "Test
+#         version" banner and is noindex.
+#   data  the real data: the merged judgekit export and accepted-stage form
+#         data in data/ (apps.json, status.json, media/). data/ is not
+#         committed (see .gitignore). TODO, with the judgekit export task: add
+#         a step before "Build" that fetches data/. Until then a "data" build
+#         fails at "Build", on purpose.
 #
-# data/ is not committed (see .gitignore). TODO, with the judgekit export
-# task: add a step before "Build" that fetches data/ from where the export
-# puts it. Until then this workflow fails at "Build", on purpose.
+# Pushes to main use the repository variable SHOWCASE_DATA (Settings >
+# Secrets and variables > Actions > Variables), or demo if it is not set.
+# Set it to "data" when the real data goes live. A manual run (Actions >
+# deploy > Run workflow) can pick the data and the after-awards file.
 #
 # Repository settings: Pages > Source = GitHub Actions, and set the custom
-# domain (apps.chidigitalexperience.org) in Settings > Pages. A custom Actions
-# deploy does not read public/CNAME; that file is kept to match the main site.
+# domain in Settings > Pages. A custom Actions deploy does not read
+# public/CNAME; that file is kept to match the main site.
 
 name: deploy
 
@@ -19,6 +25,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dataset:
+        description: Data to build from
+        type: choice
+        options: [demo, data]
+        default: demo
+      awards:
+        description: Show the award winners (apps-awards.json)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +59,8 @@ jobs:
       - run: npm ci
       - name: Build
         env:
-          DATA_DIR: data
+          DATA_DIR: ${{ inputs.dataset || vars.SHOWCASE_DATA || 'demo' }}
+          APPS_FILE: ${{ inputs.awards && 'apps-awards.json' || 'apps.json' }}
         run: npm run build
       - name: Check the built site
         run: npm run check:dist
