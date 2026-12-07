@@ -1,0 +1,62 @@
+# Build the showcase and publish it to GitHub Pages
+# (custom domain apps.chidigitalexperience.org, from public/CNAME).
+#
+# Builds from data/ (the merged judgekit export and accepted-stage form data:
+# data/apps.json, data/status.json and data/media/). It never builds from
+# fixtures/; if data/apps.json is missing, the build fails.
+#
+# data/ is not committed (see .gitignore). TODO, with the judgekit export
+# task: add a step before "Build" that fetches data/ from where the export
+# puts it. Until then this workflow fails at "Build", on purpose.
+#
+# Repository settings: Pages > Source = GitHub Actions, and set the custom
+# domain (apps.chidigitalexperience.org) in Settings > Pages. A custom Actions
+# deploy does not read public/CNAME; that file is kept to match the main site.
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          DATA_DIR: data
+        run: npm run build
+      - name: Check the built site
+        run: npm run check:dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

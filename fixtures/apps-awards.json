@@ -1,0 +1,658 @@
+{
+  "$schema": "../schema/apps.schema.json",
+  "schemaVersion": 1,
+  "edition": "chi2027",
+  "revision": 2,
+  "generatedAt": "2027-05-13T18:30:00-04:00",
+  "awardsAnnounced": true,
+  "apps": [
+    {
+      "id": "DX-901",
+      "name": "Wayfinder",
+      "tagline": "Step-by-step routes between rooms, with step-free options.",
+      "summary": "Sample entry. Turn-by-turn directions between session rooms that avoid stairs when you ask.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nWayfinder gives you step-by-step directions from where you are to the room of your next session. Choose step-free routes to avoid stairs and escalators.\n\nRoutes are saved on your phone so they work when the venue Wi-Fi does not.",
+      "icon": "icons/dx-901.png",
+      "url": "https://dx-901.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-901",
+        "poster": "posters/dx-901.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-901-1.png",
+          "alt": "Sample screenshot 1 of Wayfinder: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-901-2.png",
+          "alt": "Sample screenshot 2 of Wayfinder: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-901-3.png",
+          "alt": "Sample screenshot 3 of Wayfinder: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Access needs"
+      ],
+      "team": {
+        "name": "Example Team Alpha",
+        "country": "United Kingdom",
+        "members": [
+          {
+            "name": "Alex Example",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/people/alex-example"
+          },
+          {
+            "name": "Sam Sample",
+            "affiliation": "Sample Institute of Technology",
+            "profileUrl": null
+          },
+          {
+            "name": "Jo Placeholder",
+            "affiliation": null,
+            "profileUrl": "https://example.org/~jo"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-alpha/wayfinder",
+        "licence": "MIT",
+        "libraries": [
+          "Leaflet",
+          "OpenStreetMap tiles",
+          "Workbox"
+        ]
+      },
+      "accessibility": "Works with screen readers and with large system text. Step-free routes for wheelchair users. High-contrast map mode. Every map view also has a text list of steps.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Saved routes",
+          "handling": "On your phone only",
+          "where": "phone"
+        },
+        {
+          "item": "Step-free preference",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": "Best for inclusion and accessibility"
+    },
+    {
+      "id": "DX-902",
+      "name": "Session Swap",
+      "tagline": "Build your schedule and spot clashes before they happen.",
+      "summary": "Sample entry. A personal schedule that warns you when two sessions you picked overlap.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nPick sessions from the programme and Session Swap lays them out by day. When two overlap it shows you both and suggests the nearest alternative time for one of them.",
+      "icon": "icons/dx-902.png",
+      "url": "https://dx-902.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-902",
+        "poster": "posters/dx-902.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-902-1.png",
+          "alt": "Sample screenshot 1 of Session Swap: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-902-2.png",
+          "alt": "Sample screenshot 2 of Session Swap: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-902-3.png",
+          "alt": "Sample screenshot 3 of Session Swap: the settings screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-902-4.png",
+          "alt": "Sample screenshot 4 of Session Swap: the list screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "First-timers"
+      ],
+      "team": {
+        "name": "Example Team Beta",
+        "country": "Canada",
+        "members": [
+          {
+            "name": "Rin Testcase",
+            "affiliation": "Example College",
+            "profileUrl": "https://example.org/rin"
+          },
+          {
+            "name": "Max Mockup",
+            "affiliation": "Example College",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-beta/session-swap",
+        "licence": "Apache-2.0",
+        "libraries": [
+          "Preact",
+          "date-fns"
+        ]
+      },
+      "accessibility": "Schedule is a plain list that screen readers read in time order. Clash warnings are text, not colour alone.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Chosen sessions",
+          "handling": "Synced to the team’s server so you can use two devices",
+          "where": "team"
+        },
+        {
+          "item": "Sync code",
+          "handling": "Random code, no name or email",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": "Best user experience"
+    },
+    {
+      "id": "DX-903",
+      "name": "First Day",
+      "tagline": "A guided first morning at CHI: badges, rooms and coffee.",
+      "summary": "Sample entry. A short checklist that walks first-time attendees through their first morning.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nFirst Day is a checklist for your first morning: where to collect your badge, how to read the programme, where the coffee is, and which welcome sessions are on.",
+      "icon": "icons/dx-903.png",
+      "url": "https://dx-903.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-903",
+        "poster": "posters/dx-903.jpg",
+        "mp4": "video/dx-903.mp4",
+        "captions": "video/dx-903.vtt"
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-903-1.png",
+          "alt": "Sample screenshot 1 of First Day: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-903-2.png",
+          "alt": "Sample screenshot 2 of First Day: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-903-3.png",
+          "alt": "Sample screenshot 3 of First Day: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Students"
+      ],
+      "team": {
+        "name": "Example Team Gamma",
+        "country": "Australia",
+        "members": [
+          {
+            "name": "Kit Fixture",
+            "affiliation": "Example University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-gamma/first-day",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Single-column checklist with large tap targets. Supports dark mode and reduced motion.",
+      "ai": "No AI or LLM components.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-904",
+      "name": "Meet Halfway",
+      "tagline": "Match with people who share your research interests.",
+      "summary": "Sample entry. Suggests people to meet based on the topics of the papers you save.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nSave a few papers you like and Meet Halfway suggests authors with similar work who are at the conference, with a session where you could catch them.",
+      "icon": "icons/dx-904.png",
+      "url": "https://dx-904.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-904",
+        "poster": "posters/dx-904.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-904-1.png",
+          "alt": "Sample screenshot 1 of Meet Halfway: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-904-2.png",
+          "alt": "Sample screenshot 2 of Meet Halfway: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-904-3.png",
+          "alt": "Sample screenshot 3 of Meet Halfway: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "First-timers",
+        "Students"
+      ],
+      "team": {
+        "name": "Example Team Delta",
+        "country": "Germany",
+        "members": []
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-delta/meet-halfway",
+        "licence": "GPL-3.0-only",
+        "libraries": [
+          "Svelte",
+          "A hosted embedding model"
+        ]
+      },
+      "accessibility": "Suggestions are a list of cards with headings, so screen reader users can jump between people.",
+      "ai": "Uses a hosted embedding model to compare paper abstracts from the public programme feed. Your saved papers are sent to the model provider to be compared.",
+      "data": [
+        {
+          "item": "Saved papers",
+          "handling": "Sent to the model provider to find matches",
+          "where": "third-party"
+        },
+        {
+          "item": "Saved papers",
+          "handling": "Stored on your phone",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": false
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": "Most innovative"
+    },
+    {
+      "id": "DX-905",
+      "name": "Poster Path",
+      "tagline": "Plan a route through the poster sessions by topic.",
+      "summary": "Sample entry. Orders the poster boards you care about into one walking route.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nPoster Path plans a walking route through the poster sessions. You pick the topics you care about, and it orders the boards so you never double back across the hall. Each stop shows the poster title, the authors who will be standing there and when, and a one-line reason it matched your topics.\n\nWe built it because poster sessions at a large conference are crowded and short. Most people walk the first aisle, run out of time and miss the boards they would have liked most. A route that respects the floor plan saves a surprising amount of walking.\n\nThe route is worked out on your phone from the public programme feed. Nothing about your choices leaves the device. If you lose signal in the hall, the last route you planned still works, and it updates when you are back online.\n\nYou can mark a poster as seen, skip it, or move it to the end. The route redraws as you go. If a poster is cancelled or moved in the programme feed, the app tells you and adjusts the route.\n\nThere is a large-text mode, a high-contrast floor plan, and a list view that works without the map at all. The list view is the default with a screen reader. Every control is at least 44 pixels and can be reached from the keyboard.\n\nThis paragraph exists to make the description long, so we can check how the page handles a team using most of its 500 words. It should wrap cleanly, keep a readable line length, and not push the team or data sections out of reach.\n\nOne more paragraph of filler for the same reason. Long descriptions are common in real entries, and the page has to stay calm and easy to scan when they turn up.",
+      "icon": "icons/dx-905.png",
+      "url": "https://dx-905.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-905",
+        "poster": "posters/dx-905.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-905-1.png",
+          "alt": "Sample screenshot 1 of Poster Path: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-905-2.png",
+          "alt": "Sample screenshot 2 of Poster Path: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-905-3.png",
+          "alt": "Sample screenshot 3 of Poster Path: the settings screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-905-4.png",
+          "alt": "Sample screenshot 4 of Poster Path: the list screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-905-5.png",
+          "alt": "Sample screenshot 5 of Poster Path: the help screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone",
+        "Students"
+      ],
+      "team": {
+        "name": "Example Team Epsilon with a Deliberately Long Team Name",
+        "country": "Japan",
+        "members": [
+          {
+            "name": "Pat Example-Longname",
+            "affiliation": "Department of Sample Studies, Example University of Technology and Design",
+            "profileUrl": "https://example.org/pat"
+          },
+          {
+            "name": "Lee Sample",
+            "affiliation": "Example Labs",
+            "profileUrl": null
+          },
+          {
+            "name": "Dana Dummy",
+            "affiliation": "Example Labs",
+            "profileUrl": null
+          },
+          {
+            "name": "Noor Placeholder",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/noor"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-epsilon/poster-path",
+        "licence": "MIT",
+        "libraries": [
+          "Vue",
+          "D3",
+          "IndexedDB wrapper",
+          "Floor plan from the venue (public)"
+        ]
+      },
+      "accessibility": "List view without the map, the default with a screen reader. Large-text mode and a high-contrast floor plan.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Chosen topics and route",
+          "handling": "On your phone only",
+          "where": "phone"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-906",
+      "name": "Quiet Room",
+      "tagline": "Find calm spaces and see how busy each room is.",
+      "summary": "Sample entry. A map of quiet spaces with a rough guide to how full each one is.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nQuiet Room lists the calm spaces in the venue and shows a rough guide to how busy each one is, based on check-ins from other attendees.",
+      "icon": "icons/dx-906.png",
+      "url": "https://dx-906.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-906",
+        "poster": "posters/dx-906.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-906-1.png",
+          "alt": "Sample screenshot 1 of Quiet Room: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-906-2.png",
+          "alt": "Sample screenshot 2 of Quiet Room: the details screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "Everyone"
+      ],
+      "team": {
+        "name": "Example Team Zeta",
+        "country": null,
+        "members": [
+          {
+            "name": "Ash Sample",
+            "affiliation": "Example Institute",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-zeta/quiet-room",
+        "licence": "BSD-3-Clause",
+        "libraries": [
+          "React",
+          "A hosted analytics service"
+        ]
+      },
+      "accessibility": "Busy levels are shown as words as well as colour. Works with screen readers and system text size.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Room check-ins",
+          "handling": "Sent to the team’s server without your name",
+          "where": "team"
+        },
+        {
+          "item": "Usage statistics",
+          "handling": "Sent to an analytics service",
+          "where": "third-party"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    },
+    {
+      "id": "DX-907",
+      "name": "Caption Live",
+      "tagline": "Live captions for sessions, on your own screen.",
+      "summary": "Sample entry. Shows the session’s live captions on your phone, with adjustable text size.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nCaption Live shows the live captions for the session you are in on your own phone, so you can sit anywhere and set the text size you need.",
+      "icon": "icons/dx-907.png",
+      "url": "https://dx-907.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-907",
+        "poster": null,
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-907-1.png",
+          "alt": "Sample screenshot 1 of Caption Live: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-907-2.png",
+          "alt": "Sample screenshot 2 of Caption Live: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-907-3.png",
+          "alt": "Sample screenshot 3 of Caption Live: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Access needs",
+        "First-timers"
+      ],
+      "team": {
+        "name": "Example Team Eta",
+        "country": "Brazil",
+        "members": [
+          {
+            "name": "Ari Testperson",
+            "affiliation": "Example University",
+            "profileUrl": "https://example.org/ari"
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-eta/caption-live",
+        "licence": "MIT",
+        "libraries": [
+          "Web Speech API"
+        ]
+      },
+      "accessibility": "Text size up to 300%. High-contrast and dyslexia-friendly display options. Captions can be paused and scrolled back.",
+      "ai": "Uses the browser’s built-in speech recognition where the session has no human captioner.",
+      "data": [],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
+    }
+  ]
+}

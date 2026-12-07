@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apps.chidigitalexperience.org/schema/apps.schema.json",
+  "title": "CHI 2027 App Showcase: apps.json",
+  "description": "Accepted, consented entries of the CHI 2027 Digital Experience Competition, as published on apps.chidigitalexperience.org. Every object is closed (additionalProperties: false), so a field that is not listed here fails the build. That is deliberate: nothing private can reach the site by being added to the export.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "edition", "revision", "generatedAt", "awardsAnnounced", "apps"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "edition": { "const": "chi2027" },
+    "revision": {
+      "description": "Increases by one every time the file is republished. version.json and /data/revisions/NNN.json are built from it.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "generatedAt": {
+      "description": "When the export ran. Not a form timestamp.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "awardsAnnounced": {
+      "description": "False until the live announcement at CHI. While false, every award must be null.",
+      "type": "boolean"
+    },
+    "apps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/app" }
+    }
+  },
+  "if": { "properties": { "awardsAnnounced": { "const": false } } },
+  "then": {
+    "properties": {
+      "apps": { "type": "array", "items": { "type": "object", "properties": { "award": { "type": "null" } } } }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "mediaPath": {
+      "description": "Path inside the data folder's media/ directory. Copied into the site at build time, so the showcase never links to judge.chidigitalexperience.org.",
+      "type": "string",
+      "pattern": "^(icons|shots|posters|video)/[a-z0-9][a-z0-9._-]*\\.(png|jpg|jpeg|webp|svg|mp4|vtt)$"
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "tagline", "summary", "description", "icon", "url", "video",
+        "screenshots", "audience", "team", "repo", "accessibility", "ai", "data",
+        "checks", "award"
+      ],
+      "properties": {
+        "id": {
+          "description": "Judgekit entry ID. The app page lives at /apps/{lower-case id}/ and never moves.",
+          "type": "string",
+          "pattern": "^DX-[0-9]{3}$"
+        },
+        "name": { "$ref": "#/$defs/text", "maxLength": 60 },
+        "tagline": { "$ref": "#/$defs/text", "maxLength": 80 },
+        "summary": {
+          "description": "One-line description.",
+          "$ref": "#/$defs/text",
+          "maxLength": 150
+        },
+        "description": {
+          "description": "Full description, up to 500 words. Plain text; a blank line starts a new paragraph. No HTML or Markdown.",
+          "$ref": "#/$defs/text",
+          "maxLength": 4000
+        },
+        "icon": {
+          "description": "Square, at least 512 px.",
+          "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^icons/" }]
+        },
+        "url": { "description": "Production URL.", "$ref": "#/$defs/httpsUrl" },
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "poster", "mp4", "captions"],
+          "properties": {
+            "url": { "description": "Walkthrough video on its original host.", "$ref": "#/$defs/httpsUrl" },
+            "poster": {
+              "description": "Poster frame, 16:9.",
+              "oneOf": [
+                { "type": "null" },
+                { "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^posters/" }] }
+              ]
+            },
+            "mp4": {
+              "description": "Optional short MP4 we host, for places where YouTube and Drive are blocked.",
+              "oneOf": [
+                { "type": "null" },
+                { "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^video/.*\\.mp4$" }] }
+              ]
+            },
+            "captions": {
+              "description": "WebVTT captions for the hosted MP4. Required whenever mp4 is set (WCAG 1.2.2); the data check fails without them.",
+              "oneOf": [
+                { "type": "null" },
+                { "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^video/.*\\.vtt$" }] }
+              ]
+            }
+          }
+        },
+        "screenshots": {
+          "description": "3 to 5 phone-sized images. Fewer than 3 is allowed so the merge can run while screenshots are being chased; the data check warns about it.",
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["src", "alt"],
+            "properties": {
+              "src": { "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^shots/" }] },
+              "alt": { "$ref": "#/$defs/text", "maxLength": 300 }
+            }
+          }
+        },
+        "audience": {
+          "description": "Normalised intended-audience labels. The home page filters are built from the labels that appear.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text", "maxLength": 30 }
+        },
+        "team": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "country", "members"],
+          "properties": {
+            "name": { "$ref": "#/$defs/text", "maxLength": 80 },
+            "country": {
+              "description": "Country or region. Shown as minor metadata.",
+              "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text", "maxLength": 60 }]
+            },
+            "members": {
+              "description": "Only members who chose 'show my name publicly' in the accepted-stage form. The export leaves everyone else out; there is no opt-in flag here.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "affiliation", "profileUrl"],
+                "properties": {
+                  "name": { "$ref": "#/$defs/text", "maxLength": 100 },
+                  "affiliation": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text", "maxLength": 150 }] },
+                  "profileUrl": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/httpsUrl" }] }
+                }
+              }
+            }
+          }
+        },
+        "repo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "licence", "libraries"],
+          "properties": {
+            "url": { "$ref": "#/$defs/httpsUrl" },
+            "licence": { "description": "SPDX identifier where there is one.", "$ref": "#/$defs/text", "maxLength": 60 },
+            "libraries": {
+              "description": "Third-party libraries, APIs, models and AI tools.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/text", "maxLength": 100 }
+            }
+          }
+        },
+        "accessibility": { "description": "The team's own description of accessibility features.", "$ref": "#/$defs/text", "maxLength": 2000 },
+        "ai": { "description": "The team's own description of AI or LLM components.", "$ref": "#/$defs/text", "maxLength": 2000 },
+        "data": {
+          "description": "The team's statement of personal data the app collects, as rows for the privacy label. An empty list means the team says it collects none.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["item", "handling", "where"],
+            "properties": {
+              "item": { "description": "What is collected, e.g. 'Saved routes'.", "$ref": "#/$defs/text", "maxLength": 80 },
+              "handling": { "description": "Plain-language handling, e.g. 'On your phone only'.", "$ref": "#/$defs/text", "maxLength": 150 },
+              "where": {
+                "description": "Where it goes. Drives the info-strip summary and the 'Data stays on phone' filter.",
+                "enum": ["phone", "team", "third-party"]
+              }
+            }
+          }
+        },
+        "checks": {
+          "description": "Pass or fail only. Titles and explanations live in the site, keyed by id. Never scanner output or audit text.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lastRun", "items"],
+          "properties": {
+            "lastRun": { "type": "string", "format": "date" },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "passed"],
+                "properties": {
+                  "id": { "enum": ["no-login", "online", "open-source", "security-scan", "data-matches"] },
+                  "passed": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "award": {
+          "description": "Null until the live announcement.",
+          "oneOf": [
+            { "type": "null" },
+            { "enum": ["Best user experience", "Most innovative", "Best for inclusion and accessibility"] }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppRow from '../components/AppRow.astro';
+import AppIcon from '../components/AppIcon.astro';
+import WinnerCard from '../components/WinnerCard.astro';
+import { apps, appPath, audienceKey, audiences } from '../lib/data';
+import { AWARDS, AWARD_ORDER, PHONE_ONLY_FILTER, SHELVES } from '../config/site';
+
+const winners = AWARD_ORDER.flatMap((award) => apps.filter((a) => a.award === award));
+const shelves = SHELVES.map((s) => ({ ...s, apps: apps.filter((a) => a.audience.includes(s.audience)) })).filter(
+  (s) => s.apps.length >= 2,
+);
+const count = (n: number) => `${n} ${n === 1 ? 'app' : 'apps'}`;
+
+// A blank winner card for the browser to fill in if awards arrive while the
+// page is open. Built from the real component so the markup matches.
+const templateApp = apps.length ? { ...apps[0], award: AWARD_ORDER[0] } : null;
+const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blurb]));
+---
+
+<Layout
+  page="home"
+  description="Apps built for CHI 2027 attendees by the teams in the Digital Experience Competition. Open them on your phone."
+>
+  <header slot="header" class="home-header">
+    <div class="brand-row">
+      <a class="brand" href="/">
+        <img src="/brand/chi2027-logo.svg" alt="CHI 2027" width="1280" height="520" class="logo" />
+      </a>
+      <a class="about-link" href="/about/">About</a>
+    </div>
+    <h1>Apps for CHI 2027</h1>
+    <p class="lede">Made by the teams in the Digital Experience Competition. Open them on your phone, no login needed.</p>
+  </header>
+
+  <div class="filters js-only" role="group" aria-label="Show apps for" data-filters>
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+    {audiences().map((label) => (
+      <button type="button" class="chip" aria-pressed="false" data-filter={`aud:${audienceKey(label)}`}>{label}</button>
+    ))}
+    <button type="button" class="chip" aria-pressed="false" data-filter="phone">{PHONE_ONLY_FILTER}</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="award" data-award-filter hidden={winners.length === 0}>Award winners</button>
+  </div>
+
+  <section class="winners" aria-labelledby="winners-h" data-winners hidden={winners.length === 0}>
+    <div class="section-head">
+      <h2 id="winners-h">Award winners</h2>
+      <p class="muted small">Announced live at CHI 2027</p>
+    </div>
+    <ul class="winner-list" data-winner-list>
+      {winners.map((app) => <WinnerCard app={app} />)}
+    </ul>
+  </section>
+  {templateApp && (
+    <template id="winner-template" data-blurbs={JSON.stringify(awardBlurbs)}>
+      <WinnerCard app={templateApp} />
+    </template>
+  )}
+
+  {shelves.map((shelf) => (
+    <section class="shelf" aria-labelledby={`shelf-${audienceKey(shelf.audience)}`} data-shelf>
+      <div class="section-head section-head-row">
+        <h2 id={`shelf-${audienceKey(shelf.audience)}`}>{shelf.title}</h2>
+        <a class="see-all" href={`?for=${audienceKey(shelf.audience)}#all`} data-see-all={`aud:${audienceKey(shelf.audience)}`}>
+          See all<span class="visually-hidden"> apps for {shelf.audience.toLowerCase()}</span>
+        </a>
+      </div>
+      <ul class="shelf-list">
+        {shelf.apps.map((app) => (
+          <li>
+            <a class="shelf-item" href={appPath(app)}>
+              <AppIcon app={app} size={84} />
+              <span class="shelf-name">{app.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="all" aria-labelledby="all-h" id="all" tabindex="-1">
+    <div class="section-head section-head-row">
+      <h2 id="all-h">All apps</h2>
+      <p class="muted small" aria-live="polite" data-count>{count(apps.length)}</p>
+    </div>
+    <ul class="app-list" data-app-list>
+      {apps.map((app) => <AppRow app={app} />)}
+    </ul>
+    <p class="muted empty" data-empty hidden>No apps match. Choose “All” to see every app.</p>
+  </section>
+</Layout>
+
+<style>
+  .home-header { padding: 1rem 1rem 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: inline-flex; border-radius: var(--radius); }
+  .logo { width: 7.5rem; height: auto; display: block; }
+  .about-link { min-height: var(--target); display: inline-flex; align-items: center; padding: 0 0.25rem; font-weight: 700; }
+  h1 { font-size: 1.6rem; }
+  .lede { color: var(--color-text-muted); }
+
+  .filters {
+    display: flex; gap: 0.5rem; overflow-x: auto;
+    padding: 0.75rem 1rem 0.5rem;
+    scrollbar-width: thin;
+  }
+  .chip {
+    flex-shrink: 0;
+    min-height: var(--target);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-control);
+    background: #fff; color: var(--color-text);
+    font: inherit; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer;
+  }
+  .chip[aria-pressed='true'] { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+  .chip[aria-pressed='true']::before { content: '✓ '; }
+
+  .section-head { padding: 0 1rem; display: flex; flex-direction: column; gap: 0.1rem; }
+  .section-head-row { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+  .see-all { min-height: var(--target); display: inline-flex; align-items: center; font-weight: 700; font-size: 0.95rem; }
+
+  .winners, .shelf { padding-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .shelf-list {
+    list-style: none; margin: 0; padding: 0 1rem 0.25rem;
+    display: flex; gap: 0.9rem; overflow-x: auto;
+  }
+  .shelf-item {
+    width: 5.25rem; display: flex; flex-direction: column; gap: 0.4rem;
+    text-decoration: none; color: inherit; border-radius: var(--radius);
+  }
+  .shelf-name { font-size: 0.85rem; font-weight: 600; line-height: 1.25; color: var(--color-navy); }
+  .shelf-item:hover .shelf-name { text-decoration: underline; }
+
+  .all { padding: 1.5rem 0 0; }
+  .all:focus { outline: none; }
+  .app-list { list-style: none; margin: 0.25rem 0 0; padding: 0 1rem; }
+  .empty { padding: 1rem; }
+</style>
+
+<style is:global>
+  /* Global because the browser also builds winner cards from the template. */
+  .winner-list {
+    list-style: none; margin: 0; padding: 0 1rem 0.25rem;
+    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+  }
+  .winner {
+    flex: 0 0 auto; width: min(20rem, 82vw);
+    scroll-snap-align: start;
+    border: 1px solid var(--color-border); border-radius: 1.25rem; overflow: hidden;
+    display: flex; flex-direction: column; background: #fff;
+  }
+  .winner-banner {
+    background: var(--color-navy); color: #fff; text-decoration: none;
+    padding: 1.1rem 1.1rem 1.25rem; min-height: 11rem;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
+    position: relative; overflow: hidden;
+  }
+  .winner-banner::after {
+    /* The brand's bridge curve, decoration only. */
+    content: ''; position: absolute; right: -1rem; bottom: -2.2rem;
+    width: 9rem; height: 4rem; border: 0.35rem solid var(--color-coral);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-bottom: 0; opacity: 0.9;
+  }
+  .winner-banner:hover { color: #fff; }
+  .winner-banner:focus-visible { outline-offset: -5px; }
+  .winner-badge {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem;
+    background: var(--color-yellow); color: var(--color-navy);
+    font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+  }
+  .winner-award { font-size: 1.45rem; font-weight: 700; line-height: 1.15; position: relative; }
+  .winner-blurb { font-size: 0.95rem; line-height: 1.4; position: relative; }
+  .winner-foot { padding: 0.85rem; display: flex; align-items: center; gap: 0.75rem; }
+  .winner-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .winner-name { font-weight: 700; color: var(--color-navy); }
+  .winner-team { font-size: 0.85rem; color: var(--color-text-muted); }
+</style>

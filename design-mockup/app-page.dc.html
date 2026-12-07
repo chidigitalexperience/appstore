@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHI 2027 App Showcase — App page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 2400px; box-sizing: border-box; background: #F4F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+
+  <nav style="background: #111827; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500; min-height: 44px; display: flex; align-items: center; gap: 6px">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      All apps
+    </a>
+    <span style="background: {{accent}}; color: #111827; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; padding: 3px 7px; border-radius: 4px">CHI 2027</span>
+  </nav>
+
+  <section style="background: #FFFFFF; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #E5E7EB">
+    <div style="display: flex; gap: 16px; align-items: flex-start">
+      <span aria-hidden="true" style="width: 104px; height: 104px; flex-shrink: 0; border-radius: 24px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px">W</span>
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.1">Wayfinder</h1>
+        <span style="font-size: 14px; color: #1D4ED8; font-weight: 500">Team Northlight</span>
+        <span style="font-size: 13px; color: #4B5563">Step-by-step routes between rooms</span>
+        <a href="#" style="align-self: flex-start; margin-top: 6px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; min-height: 44px; padding: 0 26px; border-radius: 999px; display: flex; align-items: center; font-size: 15px; font-weight: 600">Open</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E5E7EB; padding-top: 12px; text-align: center">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px">
+        <span style="font-size: 11px; font-weight: 600; color: #4B5563; letter-spacing: 0.04em">AWARD</span>
+        <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background: {{accent}}; color: #111827; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>
+        </span>
+        <span style="font-size: 12px; color: #374151; line-height: 1.3">Inclusion and accessibility</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px; border-left: 1px solid #E5E7EB; border-right: 1px solid #E5E7EB">
+        <span style="font-size: 11px; font-weight: 600; color: #4B5563; letter-spacing: 0.04em">LOGIN</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">None</span>
+        <span style="font-size: 12px; color: #374151">Opens in browser</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px">
+        <span style="font-size: 11px; font-weight: 600; color: #4B5563; letter-spacing: 0.04em">YOUR DATA</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">On phone</span>
+        <span style="font-size: 12px; color: #374151">Nothing sent</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Screenshots" style="padding: 20px 0 20px 20px; display: flex; gap: 12px; overflow-x: auto">
+    <div style="width: 150px; height: 300px; flex-shrink: 0; border-radius: 16px; border: 2px dashed #9CA3AF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #4B5563; padding: 12px; box-sizing: border-box">Screenshot 1</div>
+    <div style="width: 150px; height: 300px; flex-shrink: 0; border-radius: 16px; border: 2px dashed #9CA3AF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #4B5563; padding: 12px; box-sizing: border-box">Screenshot 2</div>
+    <div style="width: 150px; height: 300px; flex-shrink: 0; border-radius: 16px; border: 2px dashed #9CA3AF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #4B5563; padding: 12px; box-sizing: border-box">Screenshot 3</div>
+  </section>
+
+  <div style="padding: 0 16px 24px; display: flex; flex-direction: column; gap: 14px">
+
+    <a href="#" style="background: #111827; color: #FFFFFF; text-decoration: none; border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px">
+      <span aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 999px; background: {{accent}}; color: #111827; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-weight: 600; font-size: 15px">Watch the walkthrough</span>
+        <span style="font-size: 13px; color: #D1D5DB">Video · under 5 minutes · opens YouTube</span>
+      </span>
+    </a>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden">
+      <button type="button" aria-expanded="{{checksExpanded}}" aria-controls="checks-list" onClick="{{toggleChecks}}" style="width: 100%; min-height: 56px; padding: 10px 14px; border: none; background: #FFFFFF; font: inherit; color: #111827; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left">
+        <span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; background: #111827; color: {{accent}}; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+        </span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 15px; font-weight: 600">Checked by CHI 2027</span>
+          <span style="font-size: 13px; color: #4B5563">All 5 checks passed</span>
+        </span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="{{chevronStyle}}"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{checksOpen}}" hint-placeholder-val="{{ false }}">
+        <div id="checks-list" style="padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px">
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #E5E7EB">
+            <sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+              <li style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #E5E7EB">
+                <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; border-radius: 999px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-top: 1px">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; font-weight: 600">{{c.title}} <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">passed</span></span>
+                  <span style="font-size: 13px; line-height: 1.4; color: #4B5563">{{c.detail}}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ul>
+          <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #4B5563">Automated checks on the code and live app, last run [date]. They show what we found, not a guarantee. <a href="#">How we check apps</a></p>
+        </div>
+      </sc-if>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">About</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">The full description from the team goes here, up to 500 words. It explains the problem the app solves at CHI and how to use it.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+        <span style="border: 1px solid #9CA3AF; font-size: 12px; padding: 4px 10px; border-radius: 999px; color: #374151">Everyone</span>
+        <span style="border: 1px solid #9CA3AF; font-size: 12px; padding: 4px 10px; border-radius: 999px; color: #374151">Access needs</span>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">Accessibility</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">Works with screen readers and system text size. Step-free routes for wheelchair users. High-contrast map mode.</p>
+    </section>
+
+    <section style="background: #FFFFFF; border: 2px solid #111827; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">Data this app collects</h2>
+        <span style="font-size: 13px; color: #4B5563">As stated by the team</span>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #E5E7EB">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E7EB; font-size: 14px">
+          <span>Account or login</span><span style="font-weight: 600">None</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E7EB; font-size: 14px">
+          <span>Saved routes</span><span style="font-weight: 600; text-align: right">On your phone only</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E7EB; font-size: 14px">
+          <span>Location</span><span style="font-weight: 600">Not collected</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px">
+          <span>Analytics</span><span style="font-weight: 600">Not collected</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">AI use</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">No AI or LLM components.</p>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">Team</h2>
+      <span style="font-size: 13px; color: #4B5563">Team Northlight · United Kingdom</span>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 15px; border-top: 1px solid #E5E7EB">
+        <li style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E5E7EB">
+          <span style="display: flex; flex-direction: column; gap: 1px"><strong>[Member name]</strong><span style="font-size: 13px; color: #4B5563">[Affiliation]</span></span>
+          <a href="#" aria-label="[Member name] on LinkedIn" style="flex-shrink: 0; min-height: 44px; padding: 0 12px; border: 1px solid #9CA3AF; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px">LinkedIn<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+        </li>
+        <li style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E5E7EB">
+          <span style="display: flex; flex-direction: column; gap: 1px"><strong>[Member name]</strong><span style="font-size: 13px; color: #4B5563">[Affiliation]</span></span>
+          <a href="#" aria-label="[Member name] on ORCID" style="flex-shrink: 0; min-height: 44px; padding: 0 12px; border: 1px solid #9CA3AF; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px">ORCID<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+        </li>
+        <li style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; min-height: 44px; border-bottom: 1px solid #E5E7EB">
+          <span style="display: flex; flex-direction: column; gap: 1px"><strong>[Member name]</strong><span style="font-size: 13px; color: #4B5563">[Affiliation]</span></span>
+        </li>
+      </ul>
+      <span style="font-size: 13px; color: #4B5563">Only members who opted in are listed. Profile links are optional.</span>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">Open source</h2>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Licence</span><span style="font-weight: 600">MIT</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Built with</span><span style="font-weight: 600; text-align: right">[Libraries and APIs]</span></div>
+      <a href="#" style="font-size: 15px; font-weight: 500; min-height: 44px; display: flex; align-items: center">View source code</a>
+    </section>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFC72C","options":["#FFC72C","#7DD3FC","#F9A8D4"]},"$preview":{"width":390,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const checks = [
+      { title: 'Opens without a login', detail: 'The live app loads in a phone browser with no account.' },
+      { title: 'Online now', detail: 'Checked every 30 minutes during the conference.' },
+      { title: 'Open source', detail: 'Public code with an open-source licence (MIT).' },
+      { title: 'Security scan', detail: 'No known security problems found in the code or its libraries.' },
+      { title: 'Data use matches what the team says', detail: 'A review of the code found no personal data collected or sent beyond what is listed below.' }
+    ];
+    const open = !!(this.state && this.state.checksOpen);
+    return {
+      accent: this.props.accent ?? '#FFC72C',
+      checks,
+      checksOpen: open,
+      checksExpanded: open ? 'true' : 'false',
+      chevronStyle: 'flex-shrink: 0; transition: transform 0.2s; transform: rotate(' + (open ? '180' : '0') + 'deg)',
+      toggleChecks: () => this.setState({ checksOpen: !open })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* CHI 2027 brand, taken from chidigitalexperience.org (web/src/styles/global.css).
+   Text colours are checked for 4.5:1 on their backgrounds:
+     navy #294270 on white 9.96   blue #0a5794 on white 7.49
+     blue-2 #2067a4 / white 5.94  muted #55606b on white 6.42, on #f4f6f8 5.92
+     navy on yellow #f4b32b 5.38
+   Yellow and coral are fills and decoration only, never text on white. */
+:root {
+  --color-navy: #294270;
+  --color-blue: #0a5794;
+  --color-blue-2: #2067a4;
+  --color-yellow: #f4b32b;
+  --color-coral: #f16667;
+  --color-text: #232323;
+  --color-text-muted: #55606b;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f6f8;
+  --color-border: #d8dee3;
+  --color-control: #6b7785; /* 4.56:1, for outlines of controls */
+  --color-focus: #0a5794;
+  --color-outside: #dfe4e9;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
+    Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+  --radius: 6px;
+  --radius-lg: 14px;
+  --column: 28rem;
+  --target: 2.75rem; /* 44 px at default text size */
+}
+
+* { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  background: var(--color-outside);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The phone column. On a phone it is the whole screen; on anything wider it
+   sits in the middle with plain background either side. */
+.phone {
+  max-width: var(--column);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+main { flex: 1 0 auto; }
+
+h1, h2, h3 {
+  color: var(--color-navy);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h2 { font-size: 1.25rem; }
+p { margin: 0; }
+
+a { color: var(--color-blue); }
+a:hover { color: var(--color-navy); }
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.on-dark :focus-visible { outline-color: var(--color-yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--color-navy); color: #fff; padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: 1rem; color: #fff; }
+
+[hidden] { display: none !important; }
+
+/* Shown only when JavaScript runs (html.js is set by an inline script in <head>). */
+html:not(.js) .js-only { display: none !important; }
+
+.muted { color: var(--color-text-muted); }
+.small { font-size: 0.875rem; }
+
+/* ---- Controls ---- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: var(--target); min-width: var(--target);
+  padding: 0.4rem 1.25rem;
+  border-radius: 999px;
+  font: inherit; font-weight: 700; font-size: 0.95rem; line-height: 1.2;
+  text-decoration: none; text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--color-blue-2); border-color: var(--color-blue-2); color: #fff; }
+.btn-primary:hover { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+.btn-outline { background: #fff; border-color: var(--color-blue-2); color: var(--color-blue); }
+.btn-outline:hover { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+
+.unavailable {
+  display: inline-flex; align-items: center;
+  min-height: var(--target);
+  font-size: 0.875rem; font-weight: 700; line-height: 1.25;
+  color: var(--color-text-muted);
+}
+
+.icon {
+  display: block; flex-shrink: 0;
+  border-radius: 22%;
+  background: var(--color-bg-alt);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+}
+
+.sample-banner {
+  background: var(--color-yellow); color: var(--color-navy);
+  padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 700; text-align: center;
+}
+
+.site-footer {
+  margin-top: 2rem; padding: 1.25rem 1rem 2rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  font-size: 0.875rem; color: var(--color-text-muted);
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.site-footer ul a { display: inline-block; padding: 0.6rem 0; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }

@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { data, isSample } from '../lib/data';
+import { CHI_SITE, CONTACT, MAIN_SITE, SITE_NAME } from '../config/site';
+
+interface Props {
+  title?: string;
+  description: string;
+  page: 'home' | 'app' | 'about' | 'other';
+  appId?: string;
+}
+
+const { title, description, page, appId } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Digital Experience Competition`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#294270" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {isSample && <meta name="robots" content="noindex" />}
+  </head>
+  <body data-page={page} data-revision={data.revision} data-app-id={appId}>
+    <div class="phone">
+      <a class="skip-link" href="#main">Skip to main content</a>
+      {isSample && (
+        <p class="sample-banner">Sample data for development. These are not real entries.</p>
+      )}
+      <slot name="header" />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>
+          The Digital Experience Competition is part of <a href={CHI_SITE}>ACM CHI 2027</a>,
+          10–14 May 2027, Pittsburgh.
+        </p>
+        <p>
+          App names, descriptions, icons, screenshots and videos belong to each team and are
+          shown here with their permission.
+        </p>
+        <ul>
+          <li><a href="/about/">About this site</a></li>
+          <li><a href={MAIN_SITE}>Competition website</a></li>
+          <li><a href={`mailto:${CONTACT}`}>{CONTACT}</a></li>
+        </ul>
+      </footer>
+    </div>
+    <script>
+      import '../scripts/showcase.ts';
+    </script>
+  </body>
+</html>

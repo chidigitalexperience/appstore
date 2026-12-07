@@ -1,0 +1,326 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SubNav from '../../components/SubNav.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import OpenButton from '../../components/OpenButton.astro';
+import {
+  apps, slug, media, paragraphs, dataSummary, profileLabel, videoHost, formatDate, type App,
+} from '../../lib/data';
+import { AWARDS, CHECKS, CHECK_ORDER } from '../../config/site';
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { id: slug(app) }, props: { app } }));
+}
+
+const { app } = Astro.props as { app: App };
+
+const checks = [...app.checks.items].sort((a, b) => CHECK_ORDER.indexOf(a.id) - CHECK_ORDER.indexOf(b.id));
+const passed = checks.filter((c) => c.passed).length;
+const checkSummary =
+  passed === checks.length ? `All ${checks.length} checks passed` : `${passed} of ${checks.length} checks passed`;
+const your = dataSummary(app);
+const whereLabel = { phone: 'Stays on your phone', team: 'Sent to the team', 'third-party': 'Sent to another service' } as const;
+const host = videoHost(app.video.url);
+const noLogin = app.checks.items.find((c) => c.id === 'no-login')?.passed === true;
+const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>';
+---
+
+<Layout page="app" appId={app.id} title={app.name} description={`${app.name}: ${app.summary}`}>
+  <SubNav slot="header" />
+
+  <article>
+    <header class="hero">
+      <div class="hero-top">
+        <AppIcon app={app} size={104} />
+        <div class="hero-text">
+          <h1>{app.name}</h1>
+          <p class="team-name">{app.team.name}</p>
+          <p class="tagline">{app.tagline}</p>
+        </div>
+      </div>
+      <div class="hero-open">
+        <OpenButton app={app} long />
+      </div>
+
+      <dl class="info">
+        <div class="info-cell" data-award-cell hidden={!app.award}>
+          <dt>Award</dt>
+          <dd>
+            <span class="award-dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg></span>
+            <span class="info-detail" data-award-name>{app.award ? AWARDS[app.award].short : ''}</span>
+          </dd>
+        </div>
+        <div class="info-cell" hidden={!noLogin}>
+          <dt>Login</dt>
+          <dd><span class="info-value">None</span><span class="info-detail">Opens in your browser</span></dd>
+        </div>
+        <div class="info-cell">
+          <dt>Your data</dt>
+          <dd><span class="info-value">{your.value}</span><span class="info-detail">{your.detail}</span></dd>
+        </div>
+      </dl>
+    </header>
+
+    {app.screenshots.length > 0 && (
+      <section class="shots" aria-labelledby="shots-h">
+        <h2 id="shots-h" class="visually-hidden">Screenshots</h2>
+        <ul class="shot-list" tabindex="0" aria-labelledby="shots-h">
+          {app.screenshots.map((s) => (
+            <li><img src={media(s.src)} alt={s.alt} width="390" height="844" loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="cards">
+      {app.video.mp4 ? (
+        <section class="card video" aria-labelledby="video-h">
+          <h2 id="video-h">Walkthrough video</h2>
+          <video controls preload="none" playsinline poster={app.video.poster ? media(app.video.poster) : undefined} width="640" height="360">
+            <source src={media(app.video.mp4)} type="video/mp4" />
+            {app.video.captions && <track kind="captions" srclang="en" label="English" src={media(app.video.captions)} default />}
+          </video>
+          <a href={app.video.url} class="inline-link">Watch on {host}<span class="visually-hidden"> (opens {host})</span></a>
+        </section>
+      ) : (
+        <a class="video-link on-dark" href={app.video.url}>
+          {app.video.poster && <img src={media(app.video.poster)} alt="" width="960" height="540" loading="lazy" decoding="async" />}
+          <span class="video-text">
+            <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+            <span>
+              <span class="video-title">Watch the walkthrough</span>
+              <span class="video-sub">Video, under 5 minutes, opens {host}</span>
+            </span>
+          </span>
+        </a>
+      )}
+
+      <details class="card checks">
+        <summary>
+          <span class="shield" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+          <span class="checks-text">
+            <span class="checks-title">Checked by CHI 2027</span>
+            <span class="checks-sum">{checkSummary}</span>
+          </span>
+          <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <ul class="check-list">
+          {checks.map((c) => (
+            <li class:list={['check', !c.passed && 'check-failed']}>
+              <span class="mark" aria-hidden="true">
+                {c.passed
+                  ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                  : <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8"></path><path d="M12 18.5v.01"></path></svg>}
+              </span>
+              <span>
+                <span class="check-title">{CHECKS[c.id].title}<span class="visually-hidden">: {c.passed ? 'passed' : 'not passed'}</span>{!c.passed && <span class="not-passed" aria-hidden="true"> Not passed</span>}</span>
+                <span class="check-detail">{c.passed ? CHECKS[c.id].passed : CHECKS[c.id].failed}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted checks-note">
+          Automated checks on the code and the live app, last run {formatDate(app.checks.lastRun)}.
+          They show what we found, not a guarantee. <a href="/about/#how-we-check">How we check apps</a>
+        </p>
+      </details>
+
+      <section class="card" aria-labelledby="about-h">
+        <h2 id="about-h">About this app</h2>
+        <p class="summary">{app.summary}</p>
+        {paragraphs(app.description).map((p) => <p>{p}</p>)}
+        <ul class="tags" aria-label="Made for">
+          {app.audience.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="a11y-h">
+        <h2 id="a11y-h">Accessibility</h2>
+        {paragraphs(app.accessibility).map((p) => <p>{p}</p>)}
+      </section>
+
+      <section class="card data-label" aria-labelledby="data-h">
+        <div>
+          <h2 id="data-h">Data this app collects</h2>
+          <p class="small muted">As stated by the team</p>
+        </div>
+        <dl class="kv">
+          {noLogin && <div><dt>Account or login</dt><dd>None</dd></div>}
+          {app.data.length === 0 ? (
+            <div><dt>Personal data</dt><dd>None collected</dd></div>
+          ) : (
+            app.data.map((d) => (
+              <div>
+                <dt>{d.item}</dt>
+                <dd>{whereLabel[d.where]}<span class="kv-note">{d.handling}</span></dd>
+              </div>
+            ))
+          )}
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="ai-h">
+        <h2 id="ai-h">AI use</h2>
+        {paragraphs(app.ai).map((p) => <p>{p}</p>)}
+      </section>
+
+      <section class="card" aria-labelledby="team-h">
+        <h2 id="team-h">Team</h2>
+        <p class="small muted">{app.team.name}{app.team.country && ` · ${app.team.country}`}</p>
+        {app.team.members.length > 0 ? (
+          <ul class="members">
+            {app.team.members.map((m) => (
+              <li>
+                <span class="member">
+                  <span class="member-name">{m.name}</span>
+                  {m.affiliation && <span class="small muted">{m.affiliation}</span>}
+                </span>
+                {m.profileUrl && (
+                  <a class="btn btn-outline profile" href={m.profileUrl}>
+                    {profileLabel(m.profileUrl)}<span class="visually-hidden"> for {m.name}</span><Fragment set:html={arrow} />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="small muted">Team members chose not to be listed.</p>
+        )}
+      </section>
+
+      <section class="card" aria-labelledby="code-h">
+        <h2 id="code-h">Open source</h2>
+        <dl class="kv">
+          <div><dt>Licence</dt><dd>{app.repo.licence}</dd></div>
+          <div>
+            <dt>Built with</dt>
+            <dd>{app.repo.libraries.length ? app.repo.libraries.join(', ') : 'No third-party libraries listed'}</dd>
+          </div>
+        </dl>
+        <a class="inline-link" href={app.repo.url}>View the source code<span class="visually-hidden"> of {app.name}</span></a>
+      </section>
+    </div>
+  </article>
+</Layout>
+
+<style>
+
+  .hero { padding: 1.25rem 1.25rem 1rem; display: flex; flex-direction: column; gap: 1rem; border-bottom: 1px solid var(--color-border); }
+  .hero-top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .hero-text { flex: 1 1 10rem; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  h1 { font-size: 1.65rem; line-height: 1.1; overflow-wrap: anywhere; }
+  .team-name { color: var(--color-blue); font-weight: 600; font-size: 0.95rem; }
+  .tagline { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.4; }
+  .hero-open { display: flex; }
+  .hero-open :global(.btn) { min-width: 9rem; font-size: 1.05rem; }
+
+  .info {
+    margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    border-top: 1px solid var(--color-border); padding-top: 0.75rem; text-align: center;
+  }
+  .info-cell { padding: 0 0.35rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .info-cell + .info-cell { border-left: 1px solid var(--color-border); }
+  .info-cell[hidden] + .info-cell { border-left: 0; }
+  .info dt { font-size: 0.75rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .info dd { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+  .info-value { font-weight: 800; font-size: 1.2rem; color: var(--color-navy); line-height: 1.2; }
+  .info-detail { font-size: 0.8rem; line-height: 1.3; color: var(--color-text); }
+  .award-dot {
+    width: 1.75rem; height: 1.75rem; border-radius: 999px; background: var(--color-yellow); color: var(--color-navy);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .shots { background: var(--color-bg-alt); }
+  .shot-list {
+    list-style: none; margin: 0; padding: 1.25rem;
+    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem;
+  }
+  .shot-list li { flex: 0 0 auto; scroll-snap-align: start; }
+  .shot-list img {
+    display: block; width: 9.5rem; height: auto; aspect-ratio: 390 / 844;
+    border-radius: 1rem; border: 1px solid var(--color-border); background: #fff;
+  }
+
+  .cards { background: var(--color-bg-alt); padding: 0 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .shots + .cards { padding-top: 0; }
+  .hero + .cards { padding-top: 1.25rem; }
+  .card {
+    background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    padding: 1.1rem; display: flex; flex-direction: column; gap: 0.65rem;
+  }
+  .card p { overflow-wrap: anywhere; }
+  .summary { font-weight: 600; }
+  .inline-link { min-height: var(--target); display: inline-flex; align-items: center; font-weight: 700; align-self: flex-start; }
+
+  .video-link {
+    display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--color-navy); color: #fff; text-decoration: none;
+  }
+  .video-link img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .video-link:hover { color: #fff; }
+  .video-link:hover .video-title { text-decoration: underline; }
+  .video-link:focus-visible { outline-color: var(--color-focus); }
+  .video-text { display: flex; align-items: center; gap: 0.85rem; padding: 1rem; }
+  .video-text > span:last-child { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+  .play {
+    width: 3rem; height: 3rem; flex-shrink: 0; border-radius: 999px;
+    background: var(--color-yellow); color: var(--color-navy);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .video-title { font-weight: 700; }
+  .video-sub { font-size: 0.85rem; color: #dde4ee; }
+  .video video { width: 100%; height: auto; border-radius: var(--radius); background: #000; }
+
+  .checks { padding: 0; gap: 0; overflow: hidden; }
+  .checks summary {
+    list-style: none; cursor: pointer;
+    min-height: 3.5rem; padding: 0.65rem 0.9rem;
+    display: flex; align-items: center; gap: 0.65rem;
+    border-radius: var(--radius-lg);
+  }
+  .checks summary::-webkit-details-marker { display: none; }
+  .checks summary:focus-visible { outline-offset: -3px; }
+  .shield {
+    width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 0.5rem;
+    background: var(--color-navy); color: var(--color-yellow);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .checks-text { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .checks-title { font-weight: 700; color: var(--color-navy); }
+  .checks-sum { font-size: 0.875rem; color: var(--color-text-muted); }
+  .chev { flex-shrink: 0; transition: transform 0.2s; color: var(--color-text-muted); }
+  .checks[open] .chev { transform: rotate(180deg); }
+  .check-list { list-style: none; margin: 0 0.9rem; padding: 0; border-top: 1px solid var(--color-border); }
+  .check { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.65rem 0; border-bottom: 1px solid var(--color-border); }
+  .check > span:last-child { display: flex; flex-direction: column; gap: 0.1rem; }
+  .mark {
+    width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; border-radius: 999px;
+    background: var(--color-blue-2); color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .check-failed .mark { background: var(--color-yellow); color: var(--color-navy); }
+  .check-title { font-weight: 700; font-size: 0.95rem; }
+  .not-passed { font-weight: 700; font-size: 0.8rem; color: var(--color-navy); background: var(--color-yellow); padding: 0 0.35rem; border-radius: 4px; margin-left: 0.25rem; }
+  .check-detail { font-size: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
+  .checks-note { padding: 0.75rem 0.9rem 0.9rem; line-height: 1.45; }
+  .checks-note a { font-weight: 700; }
+
+  .tags { list-style: none; margin: 0; padding: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tags li { border: 1px solid var(--color-control); font-size: 0.8rem; padding: 0.15rem 0.65rem; border-radius: 999px; }
+
+  .data-label { border: 2px solid var(--color-navy); }
+  .kv { margin: 0; border-top: 1px solid var(--color-border); }
+  .kv > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.925rem; }
+  .kv > div:last-child { border-bottom: 0; }
+  .kv dt { flex: 1 1 8rem; }
+  .kv dd { margin: 0; flex: 1 1 10rem; font-weight: 700; text-align: right; display: flex; flex-direction: column; }
+  .kv-note { font-weight: 400; font-size: 0.85rem; color: var(--color-text-muted); }
+
+  .members { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
+  .members li {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding: 0.5rem 0; min-height: 3.25rem; border-bottom: 1px solid var(--color-border);
+  }
+  .member { display: flex; flex-direction: column; min-width: 0; }
+  .member-name { font-weight: 700; }
+  .profile { font-size: 0.85rem; padding: 0.3rem 0.9rem; }
+</style>

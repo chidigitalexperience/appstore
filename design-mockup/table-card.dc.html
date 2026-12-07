@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHI 2027 App Showcase — Table card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 600px; height: 420px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+  <div style="background: #111827; color: #FFFFFF; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">App Showcase</span>
+    <span style="background: {{accent}}; color: #111827; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; padding: 4px 8px; border-radius: 4px">CHI 2027</span>
+  </div>
+  <div style="flex-grow: 1; padding: 28px; display: flex; gap: 28px; align-items: center">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 18px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">W</span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1">Wayfinder</span>
+          <span style="font-size: 16px; color: #374151">Team Northlight</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 19px; line-height: 1.35">Step-by-step routes between rooms, with step-free options.</p>
+      <span style="font-size: 15px; color: #374151">Scan to open the app on your phone.</span>
+    </div>
+    <div style="width: 180px; height: 180px; flex-shrink: 0; border: 2px dashed #6B7280; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #374151; text-align: center">QR code<br>to app page</div>
+  </div>
+  <div style="border-top: 1px solid #E5E7EB; padding: 12px 28px; font-size: 14px; color: #374151">All apps: apps.chidigitalexperience.org</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFC72C","options":["#FFC72C","#7DD3FC","#F9A8D4"]},"$preview":{"width":600,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FFC72C' };
+  }
+}
+</script>
+</body>
+</html>

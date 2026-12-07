@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apps.chidigitalexperience.org/schema/status.schema.json",
+  "title": "CHI 2027 App Showcase: status.json",
+  "description": "Results of the live-app check, run every 30 minutes during CHI. The site treats a file older than 2 hours as no information, so a stale 'offline' never stays on a page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generatedAt", "apps"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "generatedAt": {
+      "description": "When the check finished. Null when no check has run yet.",
+      "oneOf": [{ "type": "null" }, { "type": "string", "format": "date-time" }]
+    },
+    "apps": {
+      "type": "object",
+      "propertyNames": { "pattern": "^DX-[0-9]{3}$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["online"],
+        "properties": {
+          "online": { "description": "Whether the production URL loaded at the last check.", "type": "boolean" }
+        }
+      }
+    }
+  }
+}

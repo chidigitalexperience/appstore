@@ -1,0 +1,28 @@
+---
+// Top bar on every page except home: back to the app list.
+---
+
+<nav class="app-nav on-dark" aria-label="Site">
+  <a class="back" href="/">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+    All apps
+  </a>
+  <span class="chip-brand">CHI 2027</span>
+</nav>
+
+<style>
+  .app-nav {
+    background: var(--color-navy); padding: 0.4rem 1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .back {
+    color: #fff; text-decoration: none; font-weight: 700;
+    min-height: var(--target); display: inline-flex; align-items: center; gap: 0.35rem;
+    padding-right: 0.5rem; border-radius: var(--radius); white-space: nowrap;
+  }
+  .back:hover { color: #fff; text-decoration: underline; }
+  .chip-brand {
+    background: var(--color-yellow); color: var(--color-navy);
+    font-weight: 800; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  }
+</style>

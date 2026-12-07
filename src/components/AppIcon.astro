@@ -1,0 +1,20 @@
+---
+import { media, type App } from '../lib/data';
+
+interface Props {
+  app: App;
+  size: number; // px. Icons are pictures, so they do not grow with text size.
+}
+const { app, size } = Astro.props;
+---
+
+<img
+  class="icon"
+  src={media(app.icon)}
+  alt=""
+  width={size}
+  height={size}
+  loading="lazy"
+  decoding="async"
+  style={`width:${size}px;height:${size}px`}
+/>

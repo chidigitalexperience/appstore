@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHI 2027 App Showcase — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+</style>
+</helmet>
+<div style="width: 390px; height: 1600px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+
+  <header style="padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="background: #111827; color: {{accent}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; padding: 5px 8px; border-radius: 6px">CHI 2027</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Apps</span>
+      </div>
+      <a href="#" style="font-size: 14px; font-weight: 500; min-height: 44px; display: flex; align-items: center">About</a>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <section aria-labelledby="winners" style="padding: 12px 0 8px; display: flex; flex-direction: column; gap: 12px">
+    <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 2px">
+      <h2 id="winners" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Award winners</h2>
+      <span style="font-size: 13px; color: #4B5563">Announced live at CHI 2027</span>
+    </div>
+    <div style="display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 4px; scroll-snap-type: x mandatory">
+      <sc-for list="{{winners}}" as="w" hint-placeholder-count="3">
+        <div style="width: 318px; flex-shrink: 0; scroll-snap-align: start; border-radius: 20px; overflow: hidden; border: 1px solid #E5E7EB; background: #FFFFFF; display: flex; flex-direction: column">
+          <a href="App.dc.html" style="{{w.bannerStyle}}">
+            <span style="align-self: flex-start; background: {{accent}}; color: #111827; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>
+              Winner
+            </span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #FFFFFF">{{w.category}}</span>
+            <span style="font-size: 15px; line-height: 1.4; color: #FFFFFF">{{w.tagline}}</span>
+          </a>
+          <div style="padding: 14px; display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="{{w.iconStyle}}">{{w.letter}}</span>
+            <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; font-size: 16px">{{w.name}}</span>
+              <span style="font-size: 13px; color: #4B5563">{{w.team}}</span>
+            </div>
+            <a href="#" style="background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; display: flex; align-items: center">Open</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="firsttime" style="padding: 20px 0 8px; display: flex; flex-direction: column; gap: 12px">
+    <div style="padding: 0 16px; display: flex; justify-content: space-between; align-items: center">
+      <h2 id="firsttime" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">New to CHI</h2>
+      <a href="#" style="font-size: 14px; font-weight: 500; min-height: 44px; display: flex; align-items: center">See all</a>
+    </div>
+    <div style="display: flex; gap: 14px; overflow-x: auto; padding: 0 16px 4px">
+      <sc-for list="{{firstTimers}}" as="a" hint-placeholder-count="4">
+        <a href="App.dc.html" style="width: 84px; flex-shrink: 0; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px">
+          <span aria-hidden="true" style="{{a.bigIconStyle}}">{{a.letter}}</span>
+          <span style="font-size: 13px; font-weight: 500; line-height: 1.25">{{a.name}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="all" style="padding: 20px 16px 8px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px">
+      <h2 id="all" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">All apps</h2>
+      <span style="font-size: 13px; color: #4B5563">{{countLabel}}</span>
+    </div>
+    <sc-for list="{{shown}}" as="app" hint-placeholder-count="8">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+        <a href="App.dc.html" style="flex-grow: 1; min-width: 0; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px">
+          <span aria-hidden="true" style="{{app.iconStyle}}">{{app.letter}}</span>
+          <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 600; font-size: 16px">{{app.name}}</span>
+            <span style="font-size: 13px; line-height: 1.35; color: #4B5563">{{app.tagline}}</span>
+          </span>
+        </a>
+        <a href="#" style="flex-shrink: 0; border: 1px solid #9CA3AF; color: #1D4ED8; text-decoration: none; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; display: flex; align-items: center">Open</a>
+      </div>
+    </sc-for>
+  </section>
+
+  <footer style="margin-top: auto; padding: 20px 16px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4B5563">
+    <span>Built by the CHI community for CHI 2027, Pittsburgh, 10–14 May.</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFC72C","options":["#FFC72C","#7DD3FC","#F9A8D4"]},"$preview":{"width":390,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'All' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#FFC72C';
+    const icon = (c, s, r, f) => 'width: ' + s + 'px; height: ' + s + 'px; flex-shrink: 0; border-radius: ' + r + 'px; background: ' + c + '; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: ' + f + 'px';
+    const apps = [
+      { name: 'Wayfinder', tagline: 'Step-by-step routes between rooms, with step-free options.', team: 'Team Northlight', letter: 'W', color: '#1D4ED8', aud: ['Everyone', 'Access needs'] },
+      { name: 'Session Swap', tagline: 'Build your schedule and spot clashes before they happen.', team: 'Overlap', letter: 'S', color: '#0E7490', aud: ['Everyone', 'First-timers'] },
+      { name: 'Meet Halfway', tagline: 'Match with people who share your research interests.', team: 'Common Ground', letter: 'M', color: '#7C3AED', aud: ['First-timers', 'Students'] },
+      { name: 'Paper Trail', tagline: 'Save papers from talks and read them later, offline.', team: 'Margin Notes', letter: 'P', color: '#B45309', aud: ['Everyone', 'Students'] },
+      { name: 'Quiet Room', tagline: 'Find calm spaces and see how busy each room is.', team: 'Low Volume', letter: 'Q', color: '#0F766E', aud: ['Access needs', 'First-timers'] },
+      { name: 'Caption Live', tagline: 'Live captions for sessions, on your own screen.', team: 'Open Ears Lab', letter: 'C', color: '#BE185D', aud: ['Access needs', 'Everyone'] },
+      { name: 'First Day', tagline: 'A guided first morning at CHI: badges, rooms and coffee.', team: 'Newcomers Collective', letter: 'F', color: '#C2410C', aud: ['First-timers'] },
+      { name: 'Poster Path', tagline: 'Plan a route through the poster sessions by topic.', team: 'Gallery Walk', letter: 'P', color: '#374151', aud: ['Everyone', 'Students'] }
+    ];
+    const winnerDefs = [
+      { i: 1, category: 'Best user experience' },
+      { i: 2, category: 'Most innovative' },
+      { i: 0, category: 'Best for inclusion and accessibility' }
+    ];
+    const winners = winnerDefs.map((d) => {
+      const a = apps[d.i];
+      return {
+        ...a,
+        category: d.category,
+        iconStyle: icon(a.color, 52, 14, 24),
+        bannerStyle: 'text-decoration: none; background: ' + a.color + '; padding: 20px 18px; min-height: 196px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 12px'
+      };
+    });
+    const labels = ['All', 'Everyone', 'First-timers', 'Students', 'Access needs'];
+    const filter = this.state.filter;
+    const filters = labels.map((l) => {
+      const on = l === filter;
+      return {
+        label: l,
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ filter: l }),
+        style: 'flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; ' + (on ? 'background: #111827; color: #FFFFFF; border: 1px solid #111827' : 'background: #FFFFFF; color: #111827; border: 1px solid #9CA3AF')
+      };
+    });
+    const firstTimers = apps.filter((a) => a.aud.includes('First-timers')).map((a) => ({ ...a, bigIconStyle: icon(a.color, 84, 20, 36) }));
+    const shown = apps.filter((a) => filter === 'All' || a.aud.includes(filter)).map((a) => ({ ...a, iconStyle: icon(a.color, 56, 14, 26) }));
+    return { accent, filters, winners, firstTimers, shown, countLabel: shown.length + (shown.length === 1 ? ' app' : ' apps') };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+---
+// The "Open" link to an app's production URL. Its twin, hidden at build time,
+// is shown instead by the status check when the app is down, so people are
+// not sent to a dead link. Without JavaScript, only the link appears.
+import type { App } from '../lib/data';
+
+interface Props {
+  app: App;
+  variant?: 'primary' | 'outline';
+  long?: boolean;
+}
+const { app, variant = 'primary', long = false } = Astro.props;
+---
+
+<span class="open-wrap">
+  <a class={`btn btn-${variant}`} href={app.url} data-open-for={app.id}>
+    Open<span class="visually-hidden"> {app.name}</span>
+  </a>
+  <span class="unavailable" data-down-for={app.id} hidden>
+    {long ? (
+      <span>Currently unavailable. Please try again later.</span>
+    ) : (
+      <span>Unavailable<span class="visually-hidden">: {app.name} is currently unavailable</span></span>
+    )}
+  </span>
+</span>
+
+<style>
+  .open-wrap { display: contents; }
+</style>
