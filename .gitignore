@@ -1,8 +1,8 @@
 node_modules/
-dist/
+/dist/
 .astro/
-public/media/
+/public/media/
 
 # Real entries. Kept out of git so withdrawn consent or removed members
 # never linger in history; fetched at build time (see deploy.yml).
-data/
+/data/
