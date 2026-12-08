@@ -185,6 +185,7 @@ function applyData(file: AppsFile) {
     const shownIds = $$('[data-winner-list] > li').map((li) => li.dataset.app).join(',');
     if (list && shownIds !== winners.map((w) => w.id).join(',')) {
       list.replaceChildren(...winners.map(buildWinnerCard).filter((c): c is HTMLElement => !!c));
+      refreshCarousel();
     }
     setAwardOption(winners.length > 0);
     applyFilter(currentFilter, true);
@@ -256,8 +257,66 @@ async function checkStatus() {
       else delete el.dataset.unlisted;
       if (!el.closest('[data-app-list]')) el.hidden = off;
     }
+    refreshCarousel();
     applyFilter(currentFilter, true);
   }
+}
+
+// ----------------------------------------------------------------- carousel
+
+/** Rebuilds the dots after the slides change (awards arrive, a take-down). */
+let refreshCarousel = () => {};
+
+/** Dots under the winners carousel: one per slide, showing the current one. */
+function setUpCarousel() {
+  const track = $<HTMLElement>('[data-winner-list]');
+  const dots = $<HTMLElement>('[data-carousel-dots]');
+  if (!track || !dots) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const slides = () => $$<HTMLElement>(':scope > li:not([hidden])', track);
+  const current = () => Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+
+  const render = () => {
+    const list = slides();
+    dots.hidden = list.length < 2;
+    if (dots.childElementCount !== list.length) {
+      dots.replaceChildren(
+        ...list.map((li, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'carousel-dot';
+          const award = $('[data-slot="award"]', li)?.textContent ?? '';
+          b.setAttribute('aria-label', `${award}, ${i + 1} of ${list.length}`);
+          b.addEventListener('click', () =>
+            track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' }),
+          );
+          return b;
+        }),
+      );
+    }
+    const at = current();
+    Array.from(dots.children).forEach((b, i) => b.setAttribute('aria-current', String(i === at)));
+  };
+
+  let queued = false;
+  track.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        render();
+      });
+    },
+    { passive: true },
+  );
+  addEventListener('resize', render);
+  refreshCarousel = () => {
+    dots.replaceChildren();
+    render();
+  };
+  render();
 }
 
 // ------------------------------------------------------------------- stores
@@ -295,7 +354,10 @@ function every(ms: number, fn: () => void) {
   }, ms);
 }
 
-if (page === 'home') setUpFilters();
+if (page === 'home') {
+  setUpFilters();
+  setUpCarousel();
+}
 if (page === 'home' || page === 'app') {
   every(VERSION_EVERY_MS, checkVersion);
   every(STATUS_EVERY_MS, checkStatus);
