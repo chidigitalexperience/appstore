@@ -14,6 +14,16 @@
       "description": "Made-up app for the test version of the showcase. It does not exist.\n\nChoose a session and Wayfinder gives you directions from where you are. Turn on step-free routes to avoid stairs and escalators. Routes are saved on your phone, so they still work when the venue Wi-Fi does not.",
       "icon": "icons/dx-931.png",
       "url": "https://dx-931.apps.example.com/",
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-931/id9000000931"
+        },
+        {
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.example.dx931"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-931",
         "poster": "posters/dx-931.jpg",
@@ -84,10 +94,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -177,10 +183,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -254,10 +256,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -339,10 +337,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -450,10 +444,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -536,10 +526,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -613,10 +599,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -710,10 +692,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -802,10 +780,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -891,10 +865,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -987,10 +957,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1071,10 +1037,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -1168,10 +1130,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1253,10 +1211,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -1345,10 +1299,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1375,7 +1325,13 @@
       "summary": "Exchange contact details with someone you meet, without business cards.",
       "description": "Made-up app for the test version of the showcase. It does not exist.\n\nShow your code and the other person scans it to save your details. You choose which details to share each time.",
       "icon": "icons/dx-946.png",
-      "url": "https://dx-946.apps.example.com/",
+      "url": null,
+      "stores": [
+        {
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.example.dx946"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-946",
         "poster": "posters/dx-946.jpg",
@@ -1432,14 +1388,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
-          {
-            "id": "online",
-            "passed": true
-          },
           {
             "id": "open-source",
             "passed": true
@@ -1534,10 +1482,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1621,10 +1565,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -1710,10 +1650,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1740,7 +1676,17 @@
       "summary": "Organises small walking groups between sessions, with step-free routes.",
       "description": "Made-up app for the test version of the showcase. It does not exist.\n\nWalk & Talk posts short walks between sessions. Join one, meet at the starting point and talk on the move. Every route has a step-free version.",
       "icon": "icons/dx-950.png",
-      "url": "https://dx-950.apps.example.com/",
+      "url": null,
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-950/id9000000950"
+        },
+        {
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.example.dx950"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-950",
         "poster": "posters/dx-950.jpg",
@@ -1799,14 +1745,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
-          {
-            "id": "online",
-            "passed": true
-          },
           {
             "id": "open-source",
             "passed": true
@@ -1894,10 +1832,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -1924,7 +1858,13 @@
       "summary": "A day-by-day plan for light, sleep and caffeine to get over jet lag.",
       "description": "Made-up app for the test version of the showcase. It does not exist.\n\nTell Jet Lag Coach where you are flying from and it suggests when to seek light, sleep and have coffee in the days around CHI.",
       "icon": "icons/dx-952.png",
-      "url": "https://dx-952.apps.example.com/",
+      "url": null,
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-952/id9000000952"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-952",
         "poster": "posters/dx-952.jpg",
@@ -1976,14 +1916,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
-          {
-            "id": "online",
-            "passed": true
-          },
           {
             "id": "open-source",
             "passed": true
@@ -2072,10 +2004,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -2162,10 +2090,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true

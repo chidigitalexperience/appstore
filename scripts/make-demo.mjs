@@ -2,6 +2,9 @@
 // the showcase. 24 entries, about the size of a real accepted cohort, so the
 // home page, shelves and filters look as they will at CHI.
 //
+// Four are on app stores: Wayfinder (web and both stores), Walk & Talk (both
+// stores), Jet Lag Coach (App Store) and Badge Swap (Google Play).
+//
 // Every entry is made up. IDs are DX-931 to DX-954, URLs use example.com and
 // example.org, people are placeholders. Nothing here comes from judgekit.
 // Builds from demo/ show the test banner and are noindex, like the fixtures.
@@ -10,7 +13,7 @@
 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeDataset, passAll } from './lib/fake-dataset.mjs';
+import { writeDataset, passAll, codeChecks } from './lib/fake-dataset.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'demo');
 
@@ -42,7 +45,7 @@ const list = [
     'Directions from where you are to your next session, avoiding stairs when you ask.',
     'Choose a session and Wayfinder gives you directions from where you are. Turn on step-free routes to avoid stairs and escalators. Routes are saved on your phone, so they still work when the venue Wi-Fi does not.',
     ['Everyone', 'Access needs'],
-    { country: 'United Kingdom', size: 3, licence: 'MIT', libs: ['Leaflet', 'Workbox'], data: [phone('Saved routes'), phone('Step-free preference')],
+    { stores: ['App Store', 'Google Play'], web: true, country: 'United Kingdom', size: 3, licence: 'MIT', libs: ['Leaflet', 'Workbox'], data: [phone('Saved routes'), phone('Step-free preference')],
       a11y: 'Works with screen readers and large system text. Every map view also has a text list of steps.', award: 'Best for inclusion and accessibility' }],
   ['Session Swap', '#0a5794', 'Build your schedule and spot clashes before they happen.',
     'A personal schedule that warns you when two sessions you picked overlap.',
@@ -133,7 +136,7 @@ const list = [
     'Exchange contact details with someone you meet, without business cards.',
     'Show your code and the other person scans it to save your details. You choose which details to share each time.',
     ['Everyone'],
-    { country: 'Sweden', size: 2, licence: 'MIT', libs: [], data: [phone('Contacts you collect')],
+    { stores: ['Google Play'], country: 'Sweden', size: 2, licence: 'MIT', libs: [], data: [phone('Contacts you collect')],
       a11y: 'Details can also be shared by a short code read aloud.' }],
   ['Student Hub', '#00695c', 'Events, socials and help for student volunteers.',
     'One place for student volunteer shifts, socials and who to ask for help.',
@@ -157,7 +160,7 @@ const list = [
     'Organises small walking groups between sessions, with step-free routes.',
     'Walk & Talk posts short walks between sessions. Join one, meet at the starting point and talk on the move. Every route has a step-free version.',
     ['Everyone'],
-    { country: 'Portugal', size: 2, licence: 'MIT', libs: ['Leaflet'], data: [team('Name and chosen walk', 'Shown to others on the same walk')],
+    { stores: ['App Store', 'Google Play'], country: 'Portugal', size: 2, licence: 'MIT', libs: ['Leaflet'], data: [team('Name and chosen walk', 'Shown to others on the same walk')],
       a11y: 'Step-free routes and a slow-pace option on every walk.' }],
   ['Demo Finder', '#283593', 'Find interactive demos by topic and time.',
     'A guide to the interactivity demos, sorted by topic and when they are staffed.',
@@ -169,7 +172,7 @@ const list = [
     'A day-by-day plan for light, sleep and caffeine to get over jet lag.',
     'Tell Jet Lag Coach where you are flying from and it suggests when to seek light, sleep and have coffee in the days around CHI.',
     ['Everyone'],
-    { country: 'China', size: 1, licence: 'MIT', libs: [], data: [phone('Home city and travel dates')],
+    { stores: ['App Store'], country: 'China', size: 1, licence: 'MIT', libs: [], data: [phone('Home city and travel dates')],
       a11y: 'Plain list of times. Notifications can be turned off.' }],
   ['Inclusive Map', '#00838f', 'An accessible map of the venue.',
     'A venue map with lifts, accessible toilets, ramps and seating marked.',
@@ -196,7 +199,9 @@ const apps = list.map(([name, color, tagline, summary, body, audience, x], i) =>
   accessibility: x.a11y,
   ai: x.ai ?? NO_AI,
   data: x.data,
-  checks: passAll(x.fail ?? []),
+  // Native-only apps get the code checks only (no online check).
+  checks: x.stores && !x.web ? codeChecks(x.fail ?? []) : passAll(x.fail ?? []),
+  ...(x.stores ? { stores: x.stores, web: !!x.web } : {}),
   shots: x.shots ?? 3,
   poster: x.poster ?? true,
   mp4: x.mp4 ?? false,
