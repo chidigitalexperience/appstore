@@ -653,6 +653,89 @@
         ]
       },
       "award": null
+    },
+    {
+      "id": "DX-908",
+      "name": "Lost Property",
+      "tagline": "Report and find things left behind at the venue.",
+      "summary": "Sample entry. A lost-and-found board for the conference. Not listed: the chairs have taken it down.",
+      "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nIt is marked as taken down in status.json, so the build leaves it out of every list and its page says it is not available.",
+      "icon": "icons/dx-908.png",
+      "url": "https://dx-908.apps.example.com/",
+      "video": {
+        "url": "https://video.example.com/watch/dx-908",
+        "poster": "posters/dx-908.jpg",
+        "mp4": null,
+        "captions": null
+      },
+      "screenshots": [
+        {
+          "src": "shots/dx-908-1.png",
+          "alt": "Sample screenshot 1 of Lost Property: the home screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-908-2.png",
+          "alt": "Sample screenshot 2 of Lost Property: the details screen, a coloured header above a list of placeholder rows."
+        },
+        {
+          "src": "shots/dx-908-3.png",
+          "alt": "Sample screenshot 3 of Lost Property: the settings screen, a coloured header above a list of placeholder rows."
+        }
+      ],
+      "audience": [
+        "Everyone"
+      ],
+      "team": {
+        "name": "Example Team Theta",
+        "country": "Norway",
+        "members": [
+          {
+            "name": "Vic Sample",
+            "affiliation": "Example University",
+            "profileUrl": null
+          }
+        ]
+      },
+      "repo": {
+        "url": "https://example.com/git/example-team-theta/lost-property",
+        "licence": "MIT",
+        "libraries": []
+      },
+      "accessibility": "Works with screen readers.",
+      "ai": "No AI or LLM components.",
+      "data": [
+        {
+          "item": "Item reports",
+          "handling": "Sent to the team’s server",
+          "where": "team"
+        }
+      ],
+      "checks": {
+        "lastRun": "2027-04-20",
+        "items": [
+          {
+            "id": "no-login",
+            "passed": true
+          },
+          {
+            "id": "online",
+            "passed": true
+          },
+          {
+            "id": "open-source",
+            "passed": true
+          },
+          {
+            "id": "security-scan",
+            "passed": true
+          },
+          {
+            "id": "data-matches",
+            "passed": true
+          }
+        ]
+      },
+      "award": null
     }
   ]
 }

@@ -3,25 +3,36 @@
   "generatedAt": "2027-05-12T09:00:00-04:00",
   "apps": {
     "DX-901": {
-      "online": true
+      "online": true,
+      "listed": true
     },
     "DX-902": {
-      "online": true
+      "online": true,
+      "listed": true
     },
     "DX-903": {
-      "online": true
+      "online": true,
+      "listed": true
     },
     "DX-904": {
-      "online": true
+      "online": true,
+      "listed": true
     },
     "DX-905": {
-      "online": true
+      "online": true,
+      "listed": true
     },
     "DX-906": {
-      "online": false
+      "online": false,
+      "listed": true
     },
     "DX-907": {
-      "online": true
+      "online": true,
+      "listed": true
+    },
+    "DX-908": {
+      "online": true,
+      "listed": false
     }
   }
 }

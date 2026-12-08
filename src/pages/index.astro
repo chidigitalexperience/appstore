@@ -67,7 +67,7 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
       </div>
       <ul class="shelf-list">
         {shelf.apps.map((app) => (
-          <li>
+          <li data-app={app.id}>
             <a class="shelf-item" href={appPath(app)}>
               <AppIcon app={app} size={84} />
               <span class="shelf-name">{app.name}</span>

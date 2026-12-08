@@ -2,18 +2,30 @@
 # (custom domain apps.chidigitalexperience.org, set in Settings > Pages).
 #
 # Which data it builds from:
-#   demo  (default) the made-up test set in demo/. The site shows a "Test
-#         version" banner and is noindex.
+#   demo  the made-up test set in demo/. The site shows a "Test version"
+#         banner and is noindex.
 #   data  the real data: the merged judgekit export and accepted-stage form
-#         data in data/ (apps.json, status.json, media/). data/ is not
-#         committed (see .gitignore). TODO, with the judgekit export task: add
-#         a step before "Build" that fetches data/. Until then a "data" build
-#         fails at "Build", on purpose.
+#         data in data/ (apps.json, media/). data/ is not committed (see
+#         .gitignore). TODO, with the judgekit export task: add a step before
+#         "Fetch status" that fetches data/. Until then a "data" build fails
+#         at "Build", on purpose.
 #
-# Pushes to main use the repository variable SHOWCASE_DATA (Settings >
-# Secrets and variables > Actions > Variables), or demo if it is not set.
-# Set it to "data" when the real data goes live. A manual run (Actions >
-# deploy > Run workflow) can pick the data and the after-awards file.
+# Repository variables (Settings > Secrets and variables > Actions):
+#   SHOWCASE_DATA       demo or data. Used by pushes, scheduled runs and runs
+#                       started by judgekit. Default demo.
+#   SHOWCASE_APPS_FILE  apps.json (default) or, for demo/, apps-awards.json.
+#   SCHEDULE_FROM/TO    YYYY-MM-DD, the showcase launch and the end of CHI.
+#                       Scheduled runs outside these dates (or with them
+#                       unset) do nothing.
+# Repository secrets, for "data" builds:
+#   STATUS_URL, STATUS_SECRET  judgekit's showcaseStatus endpoint and its
+#                       bearer secret. status.json comes from there on every
+#                       build: which apps are online and which are listed.
+#
+# Every status change needs a deploy. Scheduled runs (every 30 minutes,
+# between the dates) carry the live-app results; judgekit starts a run at
+# once when a chair takes an app down or puts it back (workflow_dispatch,
+# no inputs).
 #
 # Repository settings: Pages > Source = GitHub Actions, and set the custom
 # domain in Settings > Pages. A custom Actions deploy does not read
@@ -24,15 +36,17 @@ name: deploy
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '15,45 * * * *'
   workflow_dispatch:
     inputs:
       dataset:
-        description: Data to build from
+        description: Data to build from (default = the SHOWCASE_DATA variable)
         type: choice
-        options: [demo, data]
-        default: demo
+        options: [default, demo, data]
+        default: default
       awards:
-        description: Show the award winners (apps-awards.json)
+        description: Show the award winners (demo only; apps-awards.json)
         type: boolean
         default: false
 
@@ -46,8 +60,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  gate:
     runs-on: ubuntu-latest
+    steps:
+      - name: Skip scheduled runs outside the showcase dates
+        id: gate
+        env:
+          FROM: ${{ vars.SCHEDULE_FROM }}
+          TO: ${{ vars.SCHEDULE_TO }}
+        run: |
+          today="$(date -u +%Y-%m-%d)"
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$FROM" ] && [ -n "$TO" ] && [ ! "$today" \< "$FROM" ] && [ ! "$today" \> "$TO" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Scheduled run outside SCHEDULE_FROM..SCHEDULE_TO: nothing to do."
+          fi
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      DATA_DIR: ${{ (inputs.dataset && inputs.dataset != 'default') && inputs.dataset || vars.SHOWCASE_DATA || 'demo' }}
+      APPS_FILE: ${{ inputs.awards && 'apps-awards.json' || vars.SHOWCASE_APPS_FILE || 'apps.json' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,10 +97,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build
+      - name: Fetch status
+        if: env.DATA_DIR == 'data'
         env:
-          DATA_DIR: ${{ inputs.dataset || vars.SHOWCASE_DATA || 'demo' }}
-          APPS_FILE: ${{ inputs.awards && 'apps-awards.json' || 'apps.json' }}
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_SECRET: ${{ secrets.STATUS_SECRET }}
+        run: |
+          if [ -z "$STATUS_URL" ] || [ -z "$STATUS_SECRET" ]; then
+            echo "STATUS_URL and STATUS_SECRET must be set for a data build." >&2
+            exit 1
+          fi
+          mkdir -p data
+          curl -fsS --max-time 60 -H "Authorization: Bearer $STATUS_SECRET" "$STATUS_URL" -o data/status.json
+          echo "status.json fetched."
+      - name: Build
         run: npm run build
       - name: Check the built site
         run: npm run check:dist
@@ -69,7 +119,7 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: publish
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -6,7 +6,9 @@
 //      and awards) to the open page.
 //   3. Polls /data/status.json and swaps "Open" for "Unavailable" while the
 //      live-app check says an app is down. A status file older than 2 hours
-//      is ignored, so a stale result never stays on screen.
+//      is ignored for that, so a stale result never stays on screen. An app
+//      the chairs have taken down (listed: false) is removed from lists and
+//      marked unavailable on its page, however old the file is.
 
 type Award = string | null;
 interface LiveApp {
@@ -18,7 +20,7 @@ interface LiveApp {
   award: Award;
 }
 interface AppsFile { revision: number; awardsAnnounced: boolean; apps: LiveApp[] }
-interface StatusFile { generatedAt: string | null; apps: Record<string, { online: boolean }> }
+interface StatusFile { generatedAt: string | null; apps: Record<string, { online: boolean; listed: boolean }> }
 
 const VERSION_EVERY_MS = 2 * 60 * 1000;
 const STATUS_EVERY_MS = 5 * 60 * 1000;
@@ -53,6 +55,7 @@ async function getJson<T>(path: string): Promise<T | null> {
 let currentFilter = 'all';
 
 function matches(row: HTMLElement, filter: string): boolean {
+  if (row.dataset.unlisted) return false;
   if (filter === 'all') return true;
   if (filter === 'phone') return row.dataset.phone === '1';
   if (filter === 'award') return row.dataset.award === '1';
@@ -76,7 +79,7 @@ function applyFilter(filter: string, announce = true) {
   // With a filter on, the list is the answer: hide the shelves and winners.
   for (const s of $$('[data-shelf]')) s.hidden = filter !== 'all';
   const winners = $('[data-winners]');
-  if (winners) winners.hidden = filter !== 'all' || !$('[data-winner-list] > li');
+  if (winners) winners.hidden = filter !== 'all' || !$('[data-winner-list] > li:not([hidden])');
 
   const count = $('[data-count]');
   if (count && announce) count.textContent = `${shown} ${shown === 1 ? 'app' : 'apps'}`;
@@ -214,8 +217,20 @@ async function checkStatus() {
   // Fresh means at most 2 hours old, and not dated in the future (allowing for clock drift).
   const age = s?.generatedAt ? Date.now() - Date.parse(s.generatedAt) : NaN;
   const fresh = age > -10 * 60 * 1000 && age < STATUS_MAX_AGE_MS;
+  const unlisted = (id: string) => s?.apps[id]?.listed === false;
   const ids = new Set($$('[data-open-for]').map((a) => a.dataset.openFor!));
-  for (const id of ids) setDown(id, fresh && s!.apps[id]?.online === false);
+  for (const id of ids) setDown(id, unlisted(id) || (fresh && s!.apps[id]?.online === false));
+
+  if (page === 'home' && s) {
+    // Rows, shelf items and winner cards of apps taken down since this page loaded.
+    for (const el of $$('[data-app]')) {
+      const off = unlisted(el.dataset.app!);
+      if (off) el.dataset.unlisted = '1';
+      else delete el.dataset.unlisted;
+      if (!el.closest('[data-app-list]')) el.hidden = off;
+    }
+    applyFilter(currentFilter, true);
+  }
 }
 
 // -------------------------------------------------------------------- start

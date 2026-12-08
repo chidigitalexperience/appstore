@@ -1,7 +1,7 @@
 // Generates the development fixtures in fixtures/: apps.json (before the
 // award announcement), apps-awards.json (after), status.json and media/.
 // Small on purpose, with edge cases: long text, no members, a failed check,
-// an offline app, no poster, a hosted MP4. For a fuller test deploy, see
+// an offline app, no poster, a hosted MP4, an app taken down (DX-908). For a fuller test deploy, see
 // make-demo.mjs.
 //
 // Every entry is invented. IDs are DX-9xx, URLs use example.com/example.org,
@@ -150,6 +150,22 @@ const apps = [
     ai: 'Uses the browser’s built-in speech recognition where the session has no human captioner.',
     data: [],
     checks: passAll(), shots: 3, poster: false, mp4: false, award: null
+  },
+  {
+    // Taken down by the chairs: listed: false in status.json.
+    id: 'DX-908', name: 'Lost Property', color: '#455a64', letter: 'L',
+    tagline: 'Report and find things left behind at the venue.',
+    summary: 'Sample entry. A lost-and-found board for the conference. Not listed: the chairs have taken it down.',
+    description: 'This is a sample entry for developing the showcase. It is not a real app.\n\nIt is marked as taken down in status.json, so the build leaves it out of every list and its page says it is not available.',
+    audience: ['Everyone'],
+    team: { name: 'Example Team Theta', country: 'Norway', members: [
+      { name: 'Vic Sample', affiliation: 'Example University', profileUrl: null }
+    ] },
+    repo: { url: 'https://example.com/git/example-team-theta/lost-property', licence: 'MIT', libraries: [] },
+    accessibility: 'Works with screen readers.',
+    ai: 'No AI or LLM components.',
+    data: [{ item: 'Item reports', handling: 'Sent to the team’s server', where: 'team' }],
+    checks: passAll(), shots: 3, poster: true, mp4: false, award: null
   }
 ];
 
@@ -160,7 +176,7 @@ writeDataset(root, apps, {
   lastRun: '2027-04-20',
   status: {
     generatedAt: '2027-05-12T09:00:00-04:00',
-    apps: Object.fromEntries(apps.map((a) => [a.id, { online: a.id !== 'DX-906' }]))
+    apps: Object.fromEntries(apps.map((a) => [a.id, { online: a.id !== 'DX-906', listed: a.id !== 'DX-908' }]))
   }
 });
 console.log(`Wrote ${apps.length} fixture entries to ${root}`);

@@ -88,9 +88,9 @@ export function loadData() {
     if (!app.video.poster) warnings.push(`${where}: no video poster`);
     if (data.awardsAnnounced === false && app.award) errors.push(`${where}: award set before the announcement`);
   }
-  for (const id of Object.keys(status.apps)) {
-    if (!ids.has(id)) warnings.push(`status.json: ${id} is not in ${appsFile}`);
-  }
+  // A count, not IDs: judgekit's feed covers every accepted entry, and this log is public.
+  const extra = Object.keys(status.apps).filter((id) => !ids.has(id)).length;
+  if (extra) warnings.push(`status.json: ${extra} entr${extra === 1 ? 'y is' : 'ies are'} not in ${appsFile} (left out of the published status)`);
 
   if (errors.length) throw new Error(`Data errors in ${appsPath}:\n  ${errors.join('\n  ')}`);
   return { data, status, warnings, dataDir, isSample };

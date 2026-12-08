@@ -43,17 +43,39 @@ export interface AppsFile {
 
 export interface StatusFile {
   generatedAt: string | null;
-  apps: Record<string, { online: boolean }>;
+  apps: Record<string, { online: boolean; listed: boolean }>;
 }
 
 const loaded = loadData() as { data: AppsFile; status: StatusFile; isSample: boolean };
 
-export const data = loaded.data;
-export const status = loaded.status;
+/**
+ * Status for the apps in this data only. judgekit's feed covers every
+ * accepted entry, and an entry without showcase consent must not appear at
+ * /data/status.json, even as an ID.
+ */
+const knownIds = new Set(loaded.data.apps.map((a) => a.id));
+export const status: StatusFile = {
+  ...loaded.status,
+  apps: Object.fromEntries(Object.entries(loaded.status.apps).filter(([id]) => knownIds.has(id))),
+};
 export const isSample = loaded.isSample;
 
-/** Apps in name order, so the list is stable between builds. */
-export const apps: App[] = [...data.apps].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+/**
+ * False when status.json says the chairs have taken the app down (or it
+ * changed without approval). An app missing from status.json is listed.
+ */
+export const isListed = (app: Pick<App, 'id'>) => status.apps[app.id]?.listed !== false;
+
+const byName = (a: App, b: App) => a.name.localeCompare(b.name, 'en');
+
+/** The data as published at /data/apps.json: apps that are taken down are left out. */
+export const data: AppsFile = { ...loaded.data, apps: loaded.data.apps.filter(isListed) };
+
+/** Listed apps in name order, so the list is stable between builds. */
+export const apps: App[] = [...data.apps].sort(byName);
+
+/** Apps that are taken down. Each keeps a short "not available" page at its address. */
+export const unlistedApps: App[] = loaded.data.apps.filter((a) => !isListed(a)).sort(byName);
 
 export const slug = (app: Pick<App, 'id'>) => app.id.toLowerCase();
 export const appPath = (app: Pick<App, 'id'>) => `/apps/${slug(app)}/`;

@@ -24,10 +24,10 @@ Node 22.12 or later. `node scripts/make-fixtures.mjs` and `node scripts/make-dem
 | File | What it is |
 | --- | --- |
 | `schema/apps.schema.json` | Contract for `apps.json`. Every object is closed: a field not in the schema fails the build, so nothing private can be published by being added to the export. While `awardsAnnounced` is false, every `award` must be null. |
-| `schema/status.schema.json` | Contract for `status.json`, the live-app check results. |
+| `schema/status.schema.json` | Contract for `status.json`: per app, `online` (live-app check) and `listed` (false when the chairs have taken it down or it changed without approval). Written by judgekit's `showcaseStatus`. |
 | `fixtures/` | 7 invented entries (DX-901 to DX-907, `example.com` addresses) and their media, with edge cases (long text, no members, a failed check, an offline app). For development. |
 | `demo/` | 24 made-up entries (DX-931 to DX-954), about the size of a real cohort, for deploying a test version. One has a failed check, one a hosted MP4 with captions. |
-| `data/` | Real data, not yet created and not committed (`.gitignore`): `apps.json`, `status.json`, `media/{icons,shots,posters,video}/`. Written by the judgekit export and merge. |
+| `data/` | Real data, not yet created and not committed (`.gitignore`): `apps.json`, `media/{icons,shots,posters,video}/` from the judgekit export and merge; `status.json` fetched from judgekit on every deploy. |
 
 Builds from `fixtures/` or `demo/` show a "Test version" banner and are
 `noindex`; builds from `data/` do not.
@@ -51,6 +51,12 @@ These exist for the site's own scripts. They are not advertised, because
 whether `apps.json` joins the programme feed is undecided, and only the
 current revision file is kept.
 
+Taking an app down (`listed: false` in `status.json`) removes it from
+`apps.json` and the revision file without changing `revision`. So a revision
+file can change under the same number, and anything that relies on revisions
+never changing (for example, if `apps.json` joins the programme feed) must
+bump `revision` on a take-down too.
+
 ### Rules built into the site
 
 - **"Your data" summary and the "Data stays on phone" filter** come from
@@ -66,8 +72,14 @@ current revision file is kept.
 - **Team members:** the export includes only people who opted in; there is no
   opt-in flag in the data. With no members listed, the page says the team chose
   not to be listed.
-- **Status:** a `status.json` older than 2 hours, or dated in the future, is
-  ignored, so a stale "unavailable" never stays on screen.
+- **Status:** `online` in a `status.json` older than 2 hours, or dated in the
+  future, is ignored, so a stale "unavailable" never stays on screen.
+- **Taken down (`listed: false`):** the build leaves the app out of every list,
+  the winners and the published `apps.json`. Its address keeps a short
+  `noindex` page: "This app is not available at the moment." The reason is
+  never published. `listed` applies however old the file is.
+- **Report a problem:** every app page links to a `mailto:` with the entry
+  ID and name in the subject.
 
 ## How the page behaves
 
@@ -78,7 +90,8 @@ CHI 2027" panel is a `<details>` element. `src/scripts/showcase.ts` adds:
 - polling `version.json` every 2 minutes. On a new revision it updates "Open"
   links and awards on the open page; the home page builds the winners section
   from a `<template>`;
-- polling `status.json` every 5 minutes, swapping "Open" for "Unavailable".
+- polling `status.json` every 5 minutes, swapping "Open" for "Unavailable",
+  and removing apps taken down since the page loaded.
 
 No cookies, storage, analytics, web fonts or third-party requests; brand
 colours, system font stack and logo come from the main site (`../web`).
@@ -87,15 +100,19 @@ colours, system font stack and logo come from the main site (`../web`).
 ## Deploy
 
 `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to
-`main`. It builds from `demo/` until the repository variable `SHOWCASE_DATA`
-is set to `data`; a manual run (Actions > deploy > Run workflow) can choose
-the data and whether to show the award winners. Building from `data/` needs
-a step to fetch it, to be added with the export task. In Settings > Pages, set Source to GitHub Actions and
+`main`, every 30 minutes between `SCHEDULE_FROM` and `SCHEDULE_TO`
+(repository variables, showcase launch to end of CHI), and when judgekit
+starts it because a chair took an app down or put it back. It builds from
+`demo/` until the repository variable `SHOWCASE_DATA` is set to `data`; a
+manual run (Actions > deploy > Run workflow) can choose the data and whether
+to show the award winners. A `data` build fetches `status.json` from
+judgekit (secrets `STATUS_URL`, `STATUS_SECRET`). Fetching `apps.json` and
+media is still to come with the export task. All settings are listed at the
+top of the workflow. In Settings > Pages, set Source to GitHub Actions and
 the custom domain to apps.chidigitalexperience.org (a custom Actions deploy
 ignores `public/CNAME`), and point the `apps` DNS record at GitHub Pages.
 
 ## Not built yet
 
 - The judgekit export that writes `data/apps.json` (separate task, in judgekit).
-- Whatever writes `status.json` every 30 minutes during CHI and republishes it.
 - Printed table cards.

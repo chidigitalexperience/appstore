@@ -8,9 +8,11 @@ interface Props {
   description: string;
   page: 'home' | 'app' | 'about' | 'other';
   appId?: string;
+  /** Ask search engines not to list this page (sample builds always do). */
+  noindex?: boolean;
 }
 
-const { title, description, page, appId } = Astro.props;
+const { title, description, page, appId, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Digital Experience Competition`;
 ---
 
@@ -26,7 +28,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Digital 
     <meta name="theme-color" content="#294270" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    {isSample && <meta name="robots" content="noindex" />}
+    {(isSample || noindex) && <meta name="robots" content="noindex" />}
   </head>
   <body data-page={page} data-revision={data.revision} data-app-id={appId}>
     <div class="phone">

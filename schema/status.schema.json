@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apps.chidigitalexperience.org/schema/status.schema.json",
   "title": "CHI 2027 App Showcase: status.json",
-  "description": "Results of the live-app check, run every 30 minutes during CHI. The site treats a file older than 2 hours as no information, so a stale 'offline' never stays on a page.",
+  "description": "Whether each app is listed and online. Written by judgekit and published with every showcase deploy. The site treats online results older than 2 hours as no information, so a stale 'offline' never stays on a page; listed is a chairs' decision and always applies.",
   "type": "object",
   "additionalProperties": false,
   "required": ["generatedAt", "apps"],
@@ -18,9 +18,10 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["online"],
+        "required": ["online", "listed"],
         "properties": {
-          "online": { "description": "Whether the production URL loaded at the last check.", "type": "boolean" }
+          "online": { "description": "Whether the production URL loaded at the last check.", "type": "boolean" },
+          "listed": { "description": "False when the chairs have taken the app down, or it changed without their approval. The app is left out of lists and apps.json, and its page says it is not available.", "type": "boolean" }
         }
       }
     }
