@@ -73,4 +73,4 @@ export const PHONE_ONLY_FILTER = 'Data stays on phone';
  * Off while reviewing the design. Turn it back on before a test build goes
  * anywhere people might see it. Test builds stay noindex either way.
  */
-export const SHOW_SAMPLE_BANNER = false;
+export const SHOW_SAMPLE_BANNER = true;
