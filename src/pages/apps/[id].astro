@@ -25,9 +25,9 @@ const checks = app.checks.items
   .filter((c): c is { id: ShownCheckId; passed: boolean } => (CHECK_ORDER as string[]).includes(c.id))
   .sort((a, b) => CHECK_ORDER.indexOf(a.id) - CHECK_ORDER.indexOf(b.id));
 const passed = checks.filter((c) => c.passed).length;
-const checkSummary =
-  passed === checks.length ? `All ${checks.length} checks passed` : `${passed} of ${checks.length} checks passed`;
+const checkSummary = passed === checks.length ? `All ${checks.length} passed` : `${passed} of ${checks.length} passed`;
 const your = dataSummary(app);
+const memberCount = app.team.members.length;
 const whereLabel = { phone: 'Stays on your phone', team: 'Sent to the team', 'third-party': 'Sent to another service' } as const;
 const host = videoHost(app.video.url);
 const native = app.url === null;
@@ -117,38 +117,6 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
         </a>
       )}
 
-      <details class="card checks">
-        <summary>
-          <span class="shield" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
-          <span class="checks-text">
-            <span class="checks-title">Checked by CHI 2027</span>
-            <span class="checks-sum">{checkSummary}</span>
-          </span>
-          <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
-        </summary>
-        <ul class="check-list">
-          {checks.map((c) => (
-            <li class:list={['check', !c.passed && 'check-failed']}>
-              <span class="mark" aria-hidden="true">
-                {c.passed
-                  ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-                  : <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8"></path><path d="M12 18.5v.01"></path></svg>}
-              </span>
-              <span>
-                <span class="check-title">{CHECKS[c.id].title}<span class="visually-hidden">: {c.passed ? 'passed' : 'not passed'}</span>{!c.passed && <span class="not-passed" aria-hidden="true"> Not passed</span>}</span>
-                <span class="check-detail">{c.passed ? CHECKS[c.id].passed : CHECKS[c.id].failed}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p class="small muted checks-note">
-          {native
-            ? <>Automated checks on the code, last run {formatDate(app.checks.lastRun)}. For apps installed from a store we check the code only.</>
-            : <>Automated checks on the code and the live experience, last run {formatDate(app.checks.lastRun)}.</>}{' '}
-          They show what we found, not a guarantee. <a href="/about/#how-we-check">How we check experiences</a>
-        </p>
-      </details>
-
       <section class="card" aria-labelledby="about-h">
         <h2 id="about-h">About this experience</h2>
         <p class="summary">{app.summary}</p>
@@ -158,70 +126,131 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
         </ul>
       </section>
 
-      <section class="card" aria-labelledby="a11y-h">
-        <h2 id="a11y-h">Accessibility</h2>
-        {paragraphs(app.accessibility).map((p) => <p>{p}</p>)}
-      </section>
-
-      <section class="card data-label" aria-labelledby="data-h">
-        <div>
-          <h2 id="data-h">Data this experience collects</h2>
-          <p class="small muted">As stated by the team</p>
-        </div>
-        <dl class="kv">
-          {app.data.length === 0 ? (
-            <div><dt>Personal data</dt><dd>None collected</dd></div>
-          ) : (
-            app.data.map((d) => (
-              <div>
-                <dt>{d.item}</dt>
-                <dd>{whereLabel[d.where]}<span class="kv-note">{d.handling}</span></dd>
-              </div>
-            ))
-          )}
-        </dl>
-      </section>
-
-      <section class="card" aria-labelledby="ai-h">
-        <h2 id="ai-h">AI use</h2>
-        {paragraphs(app.ai).map((p) => <p>{p}</p>)}
-      </section>
-
-      <section class="card" aria-labelledby="team-h">
-        <h2 id="team-h">Team</h2>
-        <p class="small muted">{app.team.name}{app.team.country && ` · ${app.team.country}`}</p>
-        {app.team.members.length > 0 ? (
-          <ul class="members">
-            {app.team.members.map((m) => (
-              <li>
-                <span class="member">
-                  <span class="member-name">{m.name}</span>
-                  {m.affiliation && <span class="small muted">{m.affiliation}</span>}
-                </span>
-                {m.profileUrl && (
-                  <a class="btn btn-outline profile" href={m.profileUrl}>
-                    {profileLabel(m.profileUrl)}<span class="visually-hidden"> for {m.name}</span><Fragment set:html={arrow} />
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="small muted">Team members chose not to be listed.</p>
-        )}
-      </section>
-
-      <section class="card" aria-labelledby="code-h">
-        <h2 id="code-h">Open source</h2>
-        <dl class="kv">
-          <div><dt>Licence</dt><dd>{app.repo.licence}</dd></div>
-          <div>
-            <dt>Built with</dt>
-            <dd>{app.repo.libraries.length ? app.repo.libraries.join(', ') : 'No third-party libraries listed'}</dd>
+      <!-- One row per topic, closed by default. Native details elements, so
+           they work without JavaScript and screen readers announce them. -->
+      <div class="card rows">
+        <details class="row">
+          <summary>
+            <span class="row-title">Checked by CHI 2027</span>
+            {' '}<span class="row-value">{checkSummary}</span>
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            <ul class="check-list">
+              {checks.map((c) => (
+                <li class:list={['check', !c.passed && 'check-failed']}>
+                  <span class="mark" aria-hidden="true">
+                    {c.passed
+                      ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                      : <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8"></path><path d="M12 18.5v.01"></path></svg>}
+                  </span>
+                  <span>
+                    <span class="check-title">{CHECKS[c.id].title}<span class="visually-hidden">: {c.passed ? 'passed' : 'not passed'}</span>{!c.passed && <span class="not-passed" aria-hidden="true"> Not passed</span>}</span>
+                    <span class="check-detail">{c.passed ? CHECKS[c.id].passed : CHECKS[c.id].failed}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p class="small muted">
+              {native
+                ? <>Automated checks on the code, last run {formatDate(app.checks.lastRun)}. For apps installed from a store we check the code only.</>
+                : <>Automated checks on the code and the live experience, last run {formatDate(app.checks.lastRun)}.</>}{' '}
+              They show what we found, not a guarantee. <a href="/about/#how-we-check">How we check experiences</a>
+            </p>
           </div>
-        </dl>
-        <a class="inline-link" href={app.repo.url}>View the source code<span class="visually-hidden"> of {app.name}</span></a>
-      </section>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-title">Your data</span>
+            {' '}<span class="row-value">{your.value}</span>
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            <p class="small muted">As stated by the team</p>
+            <dl class="kv">
+              {app.data.length === 0 ? (
+                <div><dt>Personal data</dt><dd>None collected</dd></div>
+              ) : (
+                app.data.map((d) => (
+                  <div>
+                    <dt>{d.item}</dt>
+                    <dd>{whereLabel[d.where]}<span class="kv-note">{d.handling}</span></dd>
+                  </div>
+                ))
+              )}
+            </dl>
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-title">Accessibility</span>
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            {paragraphs(app.accessibility).map((p) => <p>{p}</p>)}
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-title">AI use</span>
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            {paragraphs(app.ai).map((p) => <p>{p}</p>)}
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-title">Team</span>
+            {memberCount > 0 && <>{' '}<span class="row-value">{memberCount} {memberCount === 1 ? 'person' : 'people'}</span></>}
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            <p class="small muted">{app.team.name}{app.team.country && ` · ${app.team.country}`}</p>
+            {memberCount > 0 ? (
+              <ul class="members">
+                {app.team.members.map((m) => (
+                  <li>
+                    <span class="member">
+                      <span class="member-name">{m.name}</span>
+                      {m.affiliation && <span class="small muted">{m.affiliation}</span>}
+                    </span>
+                    {m.profileUrl && (
+                      <a class="btn btn-outline profile" href={m.profileUrl}>
+                        {profileLabel(m.profileUrl)}<span class="visually-hidden"> for {m.name}</span><Fragment set:html={arrow} />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="small muted">Team members chose not to be listed.</p>
+            )}
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-title">Open source</span>
+            {' '}<span class="row-value">{app.repo.licence}</span>
+            <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="row-body">
+            <dl class="kv">
+              <div><dt>Licence</dt><dd>{app.repo.licence}</dd></div>
+              <div>
+                <dt>Built with</dt>
+                <dd>{app.repo.libraries.length ? app.repo.libraries.join(', ') : 'No third-party libraries listed'}</dd>
+              </div>
+            </dl>
+            <a class="inline-link" href={app.repo.url}>View the source code<span class="visually-hidden"> of {app.name}</span></a>
+          </div>
+        </details>
+      </div>
 
       <p class="report small">
         <a href={reportHref}>Report a problem with this experience</a>
@@ -303,26 +332,25 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
   .video-sub { font-size: 0.85rem; color: #dde4ee; }
   .video video { width: 100%; height: auto; border-radius: var(--radius); background: #000; }
 
-  .checks { padding: 0; gap: 0; overflow: hidden; }
-  .checks summary {
+  /* Collapsed rows: title, a short value, a chevron. */
+  .rows { padding: 0; gap: 0; overflow: hidden; }
+  .row + .row { border-top: 1px solid var(--color-border); }
+  .row summary {
     list-style: none; cursor: pointer;
-    min-height: 3.5rem; padding: 0.65rem 0.9rem;
-    display: flex; align-items: center; gap: 0.65rem;
-    border-radius: var(--radius-lg);
+    min-height: 3.5rem; padding: 0.5rem 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
   }
-  .checks summary::-webkit-details-marker { display: none; }
-  .checks summary:focus-visible { outline-offset: -3px; }
-  .shield {
-    width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 0.5rem;
-    background: var(--color-navy); color: var(--color-yellow);
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .checks-text { flex: 1 1 auto; display: flex; flex-direction: column; }
-  .checks-title { font-weight: 700; color: var(--color-navy); }
-  .checks-sum { font-size: 0.875rem; color: var(--color-text-muted); }
-  .chev { flex-shrink: 0; transition: transform 0.2s; color: var(--color-text-muted); }
-  .checks[open] .chev { transform: rotate(180deg); }
-  .check-list { list-style: none; margin: 0 0.9rem; padding: 0; border-top: 1px solid var(--color-border); }
+  .row summary::-webkit-details-marker { display: none; }
+  .row summary:hover { background: var(--color-bg-alt); }
+  .row summary:focus-visible { outline-offset: -3px; }
+  .row-title { flex: 1 1 auto; font-weight: 700; color: var(--color-navy); }
+  .row-value { font-size: 0.9375rem; color: var(--color-text-muted); text-align: right; }
+  .row-chev { flex-shrink: 0; color: var(--color-text-muted); transition: transform 0.2s ease-out; }
+  .row[open] .row-chev { transform: rotate(180deg); }
+  .row-body { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .row-body p { overflow-wrap: anywhere; }
+  .row-body p a { font-weight: 700; }
+  .check-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
   .check { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.65rem 0; border-bottom: 1px solid var(--color-border); }
   .check > span:last-child { display: flex; flex-direction: column; gap: 0.1rem; }
   .mark {
@@ -333,13 +361,10 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
   .check-title { font-weight: 700; font-size: 0.95rem; }
   .not-passed { font-weight: 700; font-size: 0.8rem; color: var(--color-navy); background: var(--color-yellow); padding: 0 0.35rem; border-radius: 4px; margin-left: 0.25rem; }
   .check-detail { font-size: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
-  .checks-note { padding: 0.75rem 0.9rem 0.9rem; line-height: 1.45; }
-  .checks-note a { font-weight: 700; }
 
   .tags { list-style: none; margin: 0; padding: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .tags li { border: 1px solid var(--color-control); font-size: 0.8rem; padding: 0.15rem 0.65rem; border-radius: 999px; }
 
-  .data-label { border: 2px solid var(--color-navy); }
   .kv { margin: 0; border-top: 1px solid var(--color-border); }
   .kv > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.925rem; }
   .kv > div:last-child { border-bottom: 0; }
