@@ -81,6 +81,7 @@ function applyFilter(filter: string, announce = true) {
   }
   // With a filter on, the list is the answer: hide the shelves and winners.
   for (const s of $$('[data-shelf]')) s.hidden = filter !== 'all';
+  $('[data-checked]')?.classList.toggle('is-compact', filter !== 'all');
   const winners = $('[data-winners]');
   if (winners) winners.hidden = filter !== 'all' || !$('[data-winner-list] > li:not([hidden])');
 

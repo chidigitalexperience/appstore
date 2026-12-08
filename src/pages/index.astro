@@ -56,7 +56,7 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
 
   <!-- What the chairs checked, in plain words. It says what was checked, not
        that experiences are "safe": the checks cannot prove that (see About). -->
-  <section class="checked" aria-labelledby="checked-h">
+  <section class="checked" aria-labelledby="checked-h" data-checked>
     <div class="checked-head">
       <span class="checked-shield" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
@@ -68,7 +68,12 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
       <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Scanned for security problems, and we reviewed the results</span></li>
       <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>It uses your data the way the team says it does</span></li>
     </ul>
-    <a class="checked-link" href="/about/#how-we-check">How we check experiences</a>
+    <!-- With a filter on, showcase.ts adds .is-compact: one slim row, and
+         the link becomes a chevron with the same accessible name. -->
+    <a class="checked-link" href="/about/#how-we-check">
+      <span class="checked-link-text">How we check experiences</span>
+      <svg class="checked-chev" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+    </a>
   </section>
 
   {shelves.map((shelf) => (
@@ -207,6 +212,25 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
     font-weight: 700; color: var(--color-navy);
     margin-bottom: -0.5rem;
   }
+  .checked-chev { display: none; }
+
+  /* Filtered list: the box shrinks to one row so the results stay in view. */
+  .checked.is-compact { flex-direction: row; align-items: center; gap: 0.5rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem; }
+  .checked.is-compact .checked-head { flex: 1 1 auto; gap: 0.625rem; }
+  .checked.is-compact .checked-head h2 { font-size: 1rem; }
+  .checked.is-compact .checked-shield { width: 2rem; height: 2rem; border-radius: 8px; }
+  .checked.is-compact .checked-shield svg { width: 18px; height: 18px; }
+  .checked.is-compact .checked-list { display: none; }
+  .checked.is-compact .checked-link {
+    align-self: center; margin: 0; min-width: var(--target);
+    justify-content: center; border-radius: 999px;
+  }
+  .checked.is-compact .checked-link:hover { background: var(--color-bg); }
+  .checked.is-compact .checked-link-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .checked.is-compact .checked-chev { display: block; }
 </style>
 
 <style is:global>
