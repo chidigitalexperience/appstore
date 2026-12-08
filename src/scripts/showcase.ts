@@ -10,17 +10,20 @@
 //      the chairs have taken down (listed: false) is removed from lists and
 //      marked unavailable on its page, however old the file is.
 
+import { deviceStore, storesOf, type Store, type StoreLink } from '../lib/open';
+
 type Award = string | null;
 interface LiveApp {
   id: string;
   name: string;
-  url: string;
+  url: string | null;
+  stores?: StoreLink[];
   icon: string;
   team: { name: string };
   award: Award;
 }
 interface AppsFile { revision: number; awardsAnnounced: boolean; apps: LiveApp[] }
-interface StatusFile { generatedAt: string | null; apps: Record<string, { online: boolean; listed: boolean }> }
+interface StatusFile { generatedAt: string | null; apps: Record<string, { online: boolean | null; listed: boolean }> }
 
 const VERSION_EVERY_MS = 2 * 60 * 1000;
 const STATUS_EVERY_MS = 5 * 60 * 1000;
@@ -64,10 +67,10 @@ function matches(row: HTMLElement, filter: string): boolean {
 }
 
 function applyFilter(filter: string, announce = true) {
-  const buttons = $$<HTMLButtonElement>('[data-filter]');
-  if (!buttons.some((b) => b.dataset.filter === filter && !b.hidden)) filter = 'all';
+  const select = $<HTMLSelectElement>('[data-filter-select]');
+  if (!select || ![...select.options].some((o) => o.value === filter)) filter = 'all';
   currentFilter = filter;
-  for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+  if (select) select.value = filter;
 
   const rows = $$('[data-app-list] > li');
   let shown = 0;
@@ -82,7 +85,7 @@ function applyFilter(filter: string, announce = true) {
   if (winners) winners.hidden = filter !== 'all' || !$('[data-winner-list] > li:not([hidden])');
 
   const count = $('[data-count]');
-  if (count && announce) count.textContent = `${shown} ${shown === 1 ? 'app' : 'apps'}`;
+  if (count && announce) count.textContent = `${shown} ${shown === 1 ? 'experience' : 'experiences'}`;
   const empty = $('[data-empty]');
   if (empty) empty.hidden = shown > 0;
 
@@ -98,12 +101,24 @@ function filterFromUrl(): string {
   return f === 'phone' || f === 'award' ? f : `aud:${f}`;
 }
 
+/** The "Award winners" choice exists only once winners are announced. */
+function setAwardOption(on: boolean) {
+  const select = $<HTMLSelectElement>('[data-filter-select]');
+  if (!select) return;
+  const option = [...select.options].find((o) => o.value === 'award');
+  if (on && !option) select.add(new Option('Award winners', 'award'));
+  if (!on && option) option.remove();
+}
+
 function setUpFilters() {
-  const bar = $('[data-filters]');
-  if (!bar) return;
-  bar.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('[data-filter]');
-    if (b) applyFilter(b.dataset.filter!);
+  const select = $<HTMLSelectElement>('[data-filter-select]');
+  if (!select) return;
+  select.addEventListener('change', () => {
+    // A filter hides the shelves and winners above the list. Keep the menu
+    // where it was on screen, so the page does not jump under the reader.
+    const before = select.getBoundingClientRect().top;
+    applyFilter(select.value);
+    window.scrollBy(0, select.getBoundingClientRect().top - before);
   });
   for (const a of $$<HTMLAnchorElement>('[data-see-all]')) {
     a.addEventListener('click', (e) => {
@@ -133,30 +148,27 @@ function buildWinnerCard(app: LiveApp): HTMLElement | null {
   };
   set('award', app.award!);
   set('blurb', blurbs[app.award!] ?? '');
-  set('sr', `: ${app.name}`);
   set('name', app.name);
   set('team', app.team.name);
-  $<HTMLAnchorElement>('.winner-banner', card)!.href = path;
+  $<HTMLAnchorElement>('.winner-link', card)!.href = path;
   const icon = $<HTMLImageElement>('img.icon', card);
   if (icon) icon.src = `/media/${app.icon}`;
-  const open = $<HTMLAnchorElement>('[data-open-for]', card)!;
-  open.href = app.url;
-  open.dataset.openFor = app.id;
-  $('.visually-hidden', open)!.textContent = ` ${app.name}`;
-  const down = $('[data-down-for]', card)!;
-  down.dataset.downFor = app.id;
-  const downText = $('.visually-hidden', down);
-  if (downText) downText.textContent = `: ${app.name} is currently unavailable`;
   return card;
 }
 
 function applyData(file: AppsFile) {
   const byId = new Map(file.apps.map((a) => [a.id, a]));
 
-  // Production URLs may change during CHI.
-  for (const a of $$<HTMLAnchorElement>('a[data-open-for]')) {
+  // Production URLs and store links may change during CHI. They appear only
+  // on the experience's own page.
+  for (const a of $$<HTMLAnchorElement>('a[data-open-for][data-open="web"]')) {
     const app = byId.get(a.dataset.openFor!);
-    if (app && a.href !== app.url) a.href = app.url;
+    if (app?.url && a.getAttribute('href') !== app.url) a.href = app.url;
+  }
+  for (const a of $$<HTMLAnchorElement>('a[data-store-for]')) {
+    const app = byId.get(a.dataset.storeFor!);
+    const link = app && storesOf(app).find((s) => s.store === a.dataset.open);
+    if (link && a.getAttribute('href') !== link.url) a.href = link.url;
   }
 
   const winners = file.awardsAnnounced
@@ -174,8 +186,7 @@ function applyData(file: AppsFile) {
     if (list && shownIds !== winners.map((w) => w.id).join(',')) {
       list.replaceChildren(...winners.map(buildWinnerCard).filter((c): c is HTMLElement => !!c));
     }
-    const filterBtn = $<HTMLButtonElement>('[data-award-filter]');
-    if (filterBtn) filterBtn.hidden = winners.length === 0;
+    setAwardOption(winners.length > 0);
     applyFilter(currentFilter, true);
   }
 
@@ -207,9 +218,22 @@ async function checkVersion() {
   }
 }
 
-function setDown(id: string, down: boolean) {
-  for (const a of $$<HTMLElement>(`[data-open-for="${id}"]`)) a.hidden = down;
-  for (const s of $$<HTMLElement>(`[data-down-for="${id}"]`)) s.hidden = !down;
+/** webDown: the web app failed the online check. takenDown: the chairs took
+ *  the experience down. Store links keep working while the web app is down. */
+function setDown(id: string, webDown: boolean, takenDown: boolean) {
+  for (const a of $$<HTMLElement>(`[data-open-for="${id}"]`)) a.hidden = takenDown || (webDown && a.dataset.open === 'web');
+  for (const a of $$<HTMLElement>(`[data-store-for="${id}"]`)) a.hidden = takenDown;
+  const webLink = $(`[data-open-for="${id}"][data-open="web"]`);
+  for (const s of $$<HTMLElement>(`[data-down-for="${id}"]`)) {
+    s.hidden = !(takenDown || (webDown && webLink));
+    // On an app page with store links, a web outage is not the whole story.
+    const webOnly = $('[data-down-web]', s);
+    const all = $('[data-down-all]', s);
+    if (webOnly && all) {
+      webOnly.hidden = takenDown;
+      all.hidden = !takenDown;
+    }
+  }
 }
 
 async function checkStatus() {
@@ -218,8 +242,11 @@ async function checkStatus() {
   const age = s?.generatedAt ? Date.now() - Date.parse(s.generatedAt) : NaN;
   const fresh = age > -10 * 60 * 1000 && age < STATUS_MAX_AGE_MS;
   const unlisted = (id: string) => s?.apps[id]?.listed === false;
-  const ids = new Set($$('[data-open-for]').map((a) => a.dataset.openFor!));
-  for (const id of ids) setDown(id, unlisted(id) || (fresh && s!.apps[id]?.online === false));
+  const ids = new Set([
+    ...$$('[data-open-for]').map((a) => a.dataset.openFor!),
+    ...$$('[data-store-for]').map((a) => a.dataset.storeFor!),
+  ]);
+  for (const id of ids) setDown(id, fresh && s!.apps[id]?.online === false, unlisted(id));
 
   if (page === 'home' && s) {
     // Rows, shelf items and winner cards of apps taken down since this page loaded.
@@ -233,7 +260,33 @@ async function checkStatus() {
   }
 }
 
+// ------------------------------------------------------------------- stores
+
+const device: Store | null = deviceStore(navigator.userAgent, navigator.maxTouchPoints);
+
+/** On an experience's page, put this phone's store button first. */
+function preferDeviceStore() {
+  if (!device) return;
+  for (const group of $$('.open-links')) {
+    const mine = $<HTMLAnchorElement>(`a[data-store-for][data-open="${device}"]`, group);
+    if (!mine) continue;
+    // The web link, if any, stays first and primary; this phone's store
+    // comes next. Without one, this phone's store becomes the primary.
+    const web = $<HTMLAnchorElement>('a[data-open="web"]', group);
+    if (web) web.after(mine);
+    else group.prepend(mine);
+    if (!web) {
+      for (const a of $$<HTMLAnchorElement>('a[data-store-for]', group)) {
+        a.classList.toggle('btn-primary', a === mine);
+        a.classList.toggle('btn-outline', a !== mine);
+      }
+    }
+  }
+}
+
 // -------------------------------------------------------------------- start
+
+preferDeviceStore();
 
 function every(ms: number, fn: () => void) {
   fn();

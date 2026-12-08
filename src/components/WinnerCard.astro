@@ -1,9 +1,10 @@
 ---
-// One award winner on the home page. The same markup is rebuilt in the
-// browser from <template id="winner-template"> when awards arrive live; keep
-// the two in step (see src/scripts/showcase.ts).
+// One award winner on the home page: a single link to the experience's page.
+// There is no direct link to the experience itself here; only its own page
+// has those. The same markup is rebuilt in the browser from
+// <template id="winner-template"> when awards arrive live; keep the two in
+// step (see src/scripts/showcase.ts).
 import AppIcon from './AppIcon.astro';
-import OpenButton from './OpenButton.astro';
 import { appPath, type App } from '../lib/data';
 import { AWARDS } from '../config/site';
 
@@ -15,18 +16,19 @@ const award = app.award!;
 ---
 
 <li class="winner" data-app={app.id}>
-  <a class="winner-banner on-dark" href={appPath(app)}>
-    <span class="winner-badge"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>Winner</span>
-    <span class="winner-award" data-slot="award">{award}</span>
-    <span class="winner-blurb" data-slot="blurb">{AWARDS[award].blurb}</span>
-    <span class="visually-hidden" data-slot="sr">: {app.name}</span>
-  </a>
-  <div class="winner-foot">
-    <AppIcon app={app} size={52} />
-    <span class="winner-text">
-      <span class="winner-name" data-slot="name">{app.name}</span>
-      <span class="winner-team" data-slot="team">{app.team.name}</span>
+  <a class="winner-link" href={appPath(app)}>
+    <span class="winner-banner">
+      <span class="winner-badge"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>Winner</span>
+      <span class="winner-award" data-slot="award">{award}</span>
+      <span class="winner-blurb" data-slot="blurb">{AWARDS[award].blurb}</span>
     </span>
-    <OpenButton app={app} />
-  </div>
+    <span class="winner-foot">
+      <AppIcon app={app} size={52} />
+      <span class="winner-text">
+        <span class="winner-name" data-slot="name">{app.name}</span>
+        <span class="winner-team" data-slot="team">{app.team.name}</span>
+      </span>
+      <svg class="winner-chev" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+    </span>
+  </a>
 </li>

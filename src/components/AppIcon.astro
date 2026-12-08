@@ -8,13 +8,17 @@ interface Props {
 const { app, size } = Astro.props;
 ---
 
-<img
-  class="icon"
-  src={media(app.icon)}
-  alt=""
-  width={size}
-  height={size}
-  loading="lazy"
-  decoding="async"
-  style={`width:${size}px;height:${size}px`}
-/>
+<!-- The frame carries the shape, shadow and sheen (an <img> cannot hold a
+     ::after layer). The browser's winner-card builder finds the picture by
+     img.icon, so keep that class on the <img>. -->
+<span class="icon-frame" style={`--icon-size:${size}px`}>
+  <img
+    class="icon"
+    src={media(app.icon)}
+    alt=""
+    width={size}
+    height={size}
+    loading="lazy"
+    decoding="async"
+  />
+</span>

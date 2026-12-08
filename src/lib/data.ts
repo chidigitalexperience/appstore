@@ -3,9 +3,13 @@
 
 // @ts-ignore: plain ES module
 import { loadData } from '../../scripts/data.mjs';
+import type { StoreLink } from './open';
 
 export type Where = 'phone' | 'team' | 'third-party';
 export type CheckId = 'no-login' | 'online' | 'open-source' | 'security-scan' | 'data-matches';
+/** The checks the site shows. no-login may still arrive from judgekit, but some
+ *  experiences validly open on a login screen, so the site ignores it. */
+export type ShownCheckId = Exclude<CheckId, 'no-login'>;
 export type Award = 'Best user experience' | 'Most innovative' | 'Best for inclusion and accessibility';
 
 export interface App {
@@ -15,7 +19,9 @@ export interface App {
   summary: string;
   description: string;
   icon: string;
-  url: string;
+  /** Web app address; null for a native app, which has store links instead. */
+  url: string | null;
+  stores?: StoreLink[];
   video: { url: string; poster: string | null; mp4: string | null; captions: string | null };
   screenshots: { src: string; alt: string }[];
   audience: string[];
@@ -43,7 +49,7 @@ export interface AppsFile {
 
 export interface StatusFile {
   generatedAt: string | null;
-  apps: Record<string, { online: boolean; listed: boolean }>;
+  apps: Record<string, { online: boolean | null; listed: boolean }>;
 }
 
 const loaded = loadData() as { data: AppsFile; status: StatusFile; isSample: boolean };

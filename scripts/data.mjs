@@ -72,7 +72,16 @@ export function loadData() {
 
     const checkIds = app.checks.items.map((c) => c.id);
     if (new Set(checkIds).size !== checkIds.length) errors.push(`${where}: a check id appears twice`);
-    if (checkIds.length < 5) warnings.push(`${where}: only ${checkIds.length} of 5 checks present`);
+    // Web apps get four checks, native apps (no web url) the three code checks:
+    // the online check loads a web address, which a store listing does not
+    // have. no-login may still come from judgekit; the site ignores it.
+    const native = app.url === null;
+    const stores = (app.stores ?? []).map((s) => s.store);
+    if (new Set(stores).size !== stores.length) errors.push(`${where}: a store is listed twice`);
+    if (native && checkIds.includes('online')) errors.push(`${where}: native app has an online check; it only applies to web apps`);
+    const shown = checkIds.filter((id) => id !== 'no-login').length;
+    const expected = native ? 3 : 4;
+    if (shown < expected) warnings.push(`${where}: only ${shown} of ${expected} checks present`);
 
     const files = [app.icon, app.video.poster, app.video.mp4, app.video.captions, ...app.screenshots.map((s) => s.src)].filter(Boolean);
     for (const f of files) {

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { data, isSample } from '../lib/data';
-import { CHI_SITE, CONTACT, MAIN_SITE, SITE_NAME } from '../config/site';
+import { CHI_SITE, CONTACT, MAIN_SITE, SHOW_SAMPLE_BANNER, SITE_NAME } from '../config/site';
 
 interface Props {
   title?: string;
@@ -33,8 +33,8 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Digital 
   <body data-page={page} data-revision={data.revision} data-app-id={appId}>
     <div class="phone">
       <a class="skip-link" href="#main">Skip to main content</a>
-      {isSample && (
-        <p class="sample-banner">Test version. These apps are made up and are not real entries.</p>
+      {isSample && SHOW_SAMPLE_BANNER && (
+        <p class="sample-banner">Test version. These experiences are made up and are not real entries.</p>
       )}
       <slot name="header" />
       <main id="main" tabindex="-1">
@@ -46,7 +46,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Digital 
           10–14 May 2027, Pittsburgh.
         </p>
         <p>
-          App names, descriptions, icons, screenshots and videos belong to each team and are
+          The names, descriptions, icons, screenshots and videos of each experience belong to each team and are
           shown here with their permission.
         </p>
         <ul>

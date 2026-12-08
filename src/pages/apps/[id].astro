@@ -2,9 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import SubNav from '../../components/SubNav.astro';
 import AppIcon from '../../components/AppIcon.astro';
+import { platformsLabel } from '../../lib/open';
 import OpenButton from '../../components/OpenButton.astro';
 import {
-  apps, unlistedApps, slug, media, paragraphs, dataSummary, profileLabel, videoHost, formatDate, type App,
+  apps, unlistedApps, slug, media, paragraphs, dataSummary, profileLabel, videoHost, formatDate, type App, type ShownCheckId,
 } from '../../lib/data';
 import { AWARDS, CHECKS, CHECK_ORDER, CONTACT } from '../../config/site';
 
@@ -19,14 +20,17 @@ export function getStaticPaths() {
 const { app, listed } = Astro.props as { app: App; listed: boolean };
 const reportHref = `mailto:${CONTACT}?subject=${encodeURIComponent(`Problem with ${app.id} ${app.name}`)}`;
 
-const checks = [...app.checks.items].sort((a, b) => CHECK_ORDER.indexOf(a.id) - CHECK_ORDER.indexOf(b.id));
+// Only the checks the site explains: no-login is ignored (see ShownCheckId).
+const checks = app.checks.items
+  .filter((c): c is { id: ShownCheckId; passed: boolean } => (CHECK_ORDER as string[]).includes(c.id))
+  .sort((a, b) => CHECK_ORDER.indexOf(a.id) - CHECK_ORDER.indexOf(b.id));
 const passed = checks.filter((c) => c.passed).length;
 const checkSummary =
   passed === checks.length ? `All ${checks.length} checks passed` : `${passed} of ${checks.length} checks passed`;
 const your = dataSummary(app);
 const whereLabel = { phone: 'Stays on your phone', team: 'Sent to the team', 'third-party': 'Sent to another service' } as const;
 const host = videoHost(app.video.url);
-const noLogin = app.checks.items.find((c) => c.id === 'no-login')?.passed === true;
+const native = app.url === null;
 const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>';
 ---
 
@@ -36,8 +40,8 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
   <article class="not-listed">
     <AppIcon app={app} size={104} />
     <h1>{app.name}</h1>
-    <p>This app is not available at the moment.</p>
-    <a class="btn btn-primary" href="/">See all apps</a>
+    <p>This experience is not available at the moment.</p>
+    <a class="btn btn-primary" href="/">See all experiences</a>
   </article>
 </Layout>
 ) : (
@@ -55,7 +59,7 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
         </div>
       </div>
       <div class="hero-open">
-        <OpenButton app={app} long />
+        <OpenButton app={app} />
       </div>
 
       <dl class="info">
@@ -66,10 +70,12 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
             <span class="info-detail" data-award-name>{app.award ? AWARDS[app.award].short : ''}</span>
           </dd>
         </div>
-        <div class="info-cell" hidden={!noLogin}>
-          <dt>Login</dt>
-          <dd><span class="info-value">None</span><span class="info-detail">Opens in your browser</span></dd>
-        </div>
+        {(app.stores?.length ?? 0) > 0 && (
+          <div class="info-cell">
+            <dt>Install</dt>
+            <dd><span class="info-value">App</span><span class="info-detail">{platformsLabel(app)}</span></dd>
+          </div>
+        )}
         <div class="info-cell">
           <dt>Your data</dt>
           <dd><span class="info-value">{your.value}</span><span class="info-detail">{your.detail}</span></dd>
@@ -136,13 +142,15 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
           ))}
         </ul>
         <p class="small muted checks-note">
-          Automated checks on the code and the live app, last run {formatDate(app.checks.lastRun)}.
-          They show what we found, not a guarantee. <a href="/about/#how-we-check">How we check apps</a>
+          {native
+            ? <>Automated checks on the code, last run {formatDate(app.checks.lastRun)}. For apps installed from a store we check the code only.</>
+            : <>Automated checks on the code and the live experience, last run {formatDate(app.checks.lastRun)}.</>}{' '}
+          They show what we found, not a guarantee. <a href="/about/#how-we-check">How we check experiences</a>
         </p>
       </details>
 
       <section class="card" aria-labelledby="about-h">
-        <h2 id="about-h">About this app</h2>
+        <h2 id="about-h">About this experience</h2>
         <p class="summary">{app.summary}</p>
         {paragraphs(app.description).map((p) => <p>{p}</p>)}
         <ul class="tags" aria-label="Made for">
@@ -157,11 +165,10 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
 
       <section class="card data-label" aria-labelledby="data-h">
         <div>
-          <h2 id="data-h">Data this app collects</h2>
+          <h2 id="data-h">Data this experience collects</h2>
           <p class="small muted">As stated by the team</p>
         </div>
         <dl class="kv">
-          {noLogin && <div><dt>Account or login</dt><dd>None</dd></div>}
           {app.data.length === 0 ? (
             <div><dt>Personal data</dt><dd>None collected</dd></div>
           ) : (
@@ -217,7 +224,7 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
       </section>
 
       <p class="report small">
-        <a href={reportHref}>Report a problem with this app</a>
+        <a href={reportHref}>Report a problem with this experience</a>
       </p>
     </div>
   </article>
@@ -237,7 +244,7 @@ const arrow = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24
   .team-name { color: var(--color-blue); font-weight: 600; font-size: 0.95rem; }
   .tagline { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.4; }
   .hero-open { display: flex; }
-  .hero-open :global(.btn) { min-width: 9rem; font-size: 1.05rem; }
+  .hero-open :global(.btn) { font-size: 1.05rem; }
 
   .info {
     margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));

@@ -5,20 +5,19 @@ import { CHECKS, CHECK_ORDER, CONTACT, MAIN_SITE, CHI_SITE } from '../config/sit
 import { apps } from '../lib/data';
 ---
 
-<Layout page="about" title="About" description="About the CHI 2027 app showcase, and how we check the apps.">
+<Layout page="about" title="About" description="About the CHI 2027 experiences showcase, and how we check the experiences.">
   <SubNav slot="header" />
 
   <div class="prose">
     <img src="/brand/chi2027-logo.svg" alt="" width="1280" height="520" class="logo" />
-    <h1>About these apps</h1>
+    <h1>About these experiences</h1>
     <p>
-      Every app here was built for people attending <a href={CHI_SITE}>CHI 2027</a> by a team in the
+      Every experience here was built for people attending <a href={CHI_SITE}>CHI 2027</a> by a team in the
       Digital Experience Competition. Teams entered prototypes, judges reviewed them, and the accepted
-      teams finished their apps before the conference.
+      teams finished their experiences before the conference.
     </p>
     <p>
-      There are {apps.length} apps. They run in your phone’s browser: nothing to install and no account
-      to create. Open the page for an app to see what it does, who made it, what data it collects and
+      There are {apps.length} experiences. Open the page for an experience to see what it does, who made it, what data it collects and
       how it did in our checks.
     </p>
     <p>
@@ -26,14 +25,19 @@ import { apps } from '../lib/data';
       inclusion and accessibility. Winners are announced live at CHI and marked here afterwards.
     </p>
     <p>
-      Each team owns its app and the words, images and videos about it shown here. Teams agreed to have them shown on this site.
+      Each team owns its experience and the words, images and videos about it shown here. Teams agreed to have them shown on this site.
       Read more about the competition on the <a href={MAIN_SITE}>competition website</a>.
     </p>
 
-    <h2 id="how-we-check" tabindex="-1">How we check apps</h2>
+    <h2 id="how-we-check" tabindex="-1">How we check experiences</h2>
     <p>
-      Before an app appears here, we run the same five checks on its code and its live address. Each
-      app page shows the result as a list under “Checked by CHI 2027”, with the date the checks last ran.
+      Before an experience appears here, we run these checks on its code and, for experiences that open in
+      your browser, on its live address. Each experience’s page shows the result as a list under “Checked by
+      CHI 2027”, with the date the checks last ran.
+    </p>
+    <p>
+      Experiences you install from the App Store or Google Play get the three checks on the code only. The
+      online check tests a web address, which an app from a store does not have.
     </p>
     <ol class="how">
       {CHECK_ORDER.map((id) => (
@@ -46,23 +50,24 @@ import { apps } from '../lib/data';
     <h3>What the checks do not tell you</h3>
     <p>
       The checks are automated tools and a review of the code. They show what we found, not a guarantee.
-      They cannot see how a team runs its own servers. The list of data an app collects is the team’s
+      They cannot see how a team runs its own servers. The list of data an experience collects is the team’s
       own statement.
     </p>
     <p>
-      During CHI, teams may change their apps only to fix bugs, and only with our approval. We check the
-      apps every 30 minutes for changes we have not approved.
+      During CHI, teams may change their experiences only to fix bugs, and only with our approval. We check the
+      experiences that open in your browser every 30 minutes for changes we have not approved. Updates to apps
+      from a store go through the store’s own review.
     </p>
     <p>
-      If something on an app looks wrong, or an app is not working, tell us at
-      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Each app’s page also has a link to report a problem.
-      We may take an app down while we look into it.
+      If something on an experience looks wrong, or one is not working, tell us at
+      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Each experience’s page also has a link to report a problem.
+      We may take an experience down while we look into it.
     </p>
 
     <h2>This site</h2>
     <p>
       This site uses no cookies, analytics or third-party scripts. It works without JavaScript; with
-      JavaScript it adds filters, marks apps that are unavailable, and picks up updates while you have a
+      JavaScript it adds filters, marks experiences that are unavailable, and picks up updates while you have a
       page open.
     </p>
   </div>

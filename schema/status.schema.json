@@ -20,7 +20,7 @@
         "additionalProperties": false,
         "required": ["online", "listed"],
         "properties": {
-          "online": { "description": "Whether the production URL loaded at the last check.", "type": "boolean" },
+          "online": { "description": "Whether the production URL loaded at the last check. Null for a native app, which is not monitored.", "type": ["boolean", "null"] },
           "listed": { "description": "False when the chairs have taken the app down, or it changed without their approval. The app is left out of lists and apps.json, and its page says it is not available.", "type": "boolean" }
         }
       }

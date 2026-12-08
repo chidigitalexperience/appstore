@@ -8,14 +8,27 @@
 //   shots           number of screenshots (1 to 5)
 //   poster, mp4     whether to make a video poster and a hosted MP4 + captions
 //   checks          [{ id, passed }]
+//   stores          store links: ['App Store'], ['Google Play'] or both. Without
+//                   `web: true` it is a native-only app: no web url, and its
+//                   checks should be codeChecks().
+//   web             with stores: keep the web url too (an app on the web and
+//                   in the stores)
 //   award           the award to show in apps-awards.json, or null
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const ALL_CHECKS = ['no-login', 'online', 'open-source', 'security-scan', 'data-matches'];
+export const ALL_CHECKS = ['online', 'open-source', 'security-scan', 'data-matches'];
 export const passAll = (fail = []) => ALL_CHECKS.map((id) => ({ id, passed: !fail.includes(id) }));
+/** The checks a native app gets: the code checks, without online. */
+export const codeChecks = (fail = []) =>
+  passAll(fail).filter((c) => c.id !== 'online');
+
+const STORE_URL = {
+  'App Store': (a) => `https://apps.apple.com/app/example-${a.id.toLowerCase()}/id9000000${a.id.slice(3)}`,
+  'Google Play': (a) => `https://play.google.com/store/apps/details?id=com.example.${a.id.toLowerCase().replace('-', '')}`,
+};
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const SCREENS = ['Home', 'Details', 'Settings', 'List', 'Help'];
@@ -98,7 +111,10 @@ export function writeDataset(root, apps, o) {
 
   const entry = (a, withAward) => ({
     id: a.id, name: a.name, tagline: a.tagline, summary: a.summary, description: a.description,
-    icon: a.icon, url: `https://${a.id.toLowerCase()}.apps.example.com/`, video: a.video,
+    icon: a.icon,
+    url: a.stores && !a.web ? null : `https://${a.id.toLowerCase()}.apps.example.com/`,
+    ...(a.stores ? { stores: a.stores.map((store) => ({ store, url: STORE_URL[store](a) })) } : {}),
+    video: a.video,
     screenshots: a.screenshots, audience: a.audience, team: a.team, repo: a.repo,
     accessibility: a.accessibility, ai: a.ai, data: a.data,
     checks: { lastRun: o.lastRun, items: a.checks },

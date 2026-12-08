@@ -14,6 +14,16 @@
       "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nWayfinder gives you step-by-step directions from where you are to the room of your next session. Choose step-free routes to avoid stairs and escalators.\n\nRoutes are saved on your phone so they work when the venue Wi-Fi does not.",
       "icon": "icons/dx-901.png",
       "url": "https://dx-901.apps.example.com/",
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-901/id9000000901"
+        },
+        {
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.example.dx901"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-901",
         "poster": "posters/dx-901.jpg",
@@ -85,10 +95,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -187,10 +193,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -217,7 +219,13 @@
       "summary": "Sample entry. A short checklist that walks first-time attendees through their first morning.",
       "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nFirst Day is a checklist for your first morning: where to collect your badge, how to read the programme, where the coffee is, and which welcome sessions are on.",
       "icon": "icons/dx-903.png",
-      "url": "https://dx-903.apps.example.com/",
+      "url": null,
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-903/id9000000903"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-903",
         "poster": "posters/dx-903.jpg",
@@ -265,14 +273,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
-            "id": "online",
-            "passed": true
-          },
-          {
             "id": "open-source",
             "passed": true
           },
@@ -295,7 +295,17 @@
       "summary": "Sample entry. Suggests people to meet based on the topics of the papers you save.",
       "description": "This is a sample entry for developing the showcase. It is not a real app.\n\nSave a few papers you like and Meet Halfway suggests authors with similar work who are at the conference, with a session where you could catch them.",
       "icon": "icons/dx-904.png",
-      "url": "https://dx-904.apps.example.com/",
+      "url": null,
+      "stores": [
+        {
+          "store": "App Store",
+          "url": "https://apps.apple.com/app/example-dx-904/id9000000904"
+        },
+        {
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.example.dx904"
+        }
+      ],
       "video": {
         "url": "https://video.example.com/watch/dx-904",
         "poster": "posters/dx-904.jpg",
@@ -329,7 +339,8 @@
         "url": "https://example.com/git/example-team-delta/meet-halfway",
         "licence": "GPL-3.0-only",
         "libraries": [
-          "Svelte",
+          "SwiftUI",
+          "Jetpack Compose",
           "A hosted embedding model"
         ]
       },
@@ -350,14 +361,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
-          {
-            "id": "online",
-            "passed": true
-          },
           {
             "id": "open-source",
             "passed": true
@@ -463,10 +466,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -551,10 +550,6 @@
         "lastRun": "2027-04-20",
         "items": [
           {
-            "id": "no-login",
-            "passed": true
-          },
-          {
             "id": "online",
             "passed": true
           },
@@ -630,10 +625,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true
@@ -713,10 +704,6 @@
       "checks": {
         "lastRun": "2027-04-20",
         "items": [
-          {
-            "id": "no-login",
-            "passed": true
-          },
           {
             "id": "online",
             "passed": true

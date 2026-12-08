@@ -33,7 +33,7 @@ The showcase publishes only team-written content. Anything judgekit derives, and
 | --- | --- | --- |
 | App name, tagline, one-line and full description | Judgekit (updatable in accepted-stage form) | Publish |
 | Icon | Judgekit checked copy, copied into the site at build | Publish |
-| Production URL | Accepted-stage form | Publish |
+| Production URL (web apps) or App Store / Google Play links (native apps) | Accepted-stage form | Publish |
 | Walkthrough video | Accepted-stage form (fallback: judgekit) | Publish, as poster + link |
 | Screenshots | Accepted-stage form (new) | Publish |
 | Intended audience | Judgekit, normalised list | Publish, used for filters |
@@ -47,7 +47,7 @@ The showcase publishes only team-written content. Anything judgekit derives, and
 | Scores, review comments | Judgekit | Never |
 | Lead contact, conflict-of-interest, timestamps, IP and data-protection confirmations | Judgekit | Never |
 
-**Exception: a "Checked by CHI 2027" panel.** Each app page shows a pass list built from the automated checks: opens without a login, online now, open source, security scan, and data use matching the team's statement. Only the pass/fail result and a one-line plain-language explanation are published, never scanner output or the audit text.
+**Exception: a "Checked by CHI 2027" panel.** Each app page shows a pass list built from the automated checks: online now, open source, security scan, and data use matching the team's statement. Native apps get the three code checks only (open source, security scan, data use): the online check tests a web address, and store review is too slow for the live monitoring during CHI. Only the pass/fail result and a one-line plain-language explanation are published, never scanner output or the audit text.
 
 - The checks ran on the prototype commit. They must re-run on the accepted-stage repo and production URL before publishing.
 - "Data use matches" comes from the data-protection hurdle. Its wording must not claim more than the audit checked.
@@ -68,13 +68,13 @@ Accepted teams are expected to complete their implementation before CHI, so the 
 
 ## Pages
 
-**Home.** An app-store layout: the award winners as a hero at the top, then shelves and a full list of apps. There is no search, because attendees will not know what to look for. Filters cover intended audience, award (after the announcement) and attributes the form supports, such as "no personal data collected".
+**Home.** An app-store layout: the award winners as a hero at the top, then shelves and a full list of apps. There is no search, because attendees will not know what to look for. Filters cover intended audience, award (after the announcement) and attributes the form supports, such as "no personal data collected". Winner cards, shelves and list rows link only to each experience's own page: direct links to an experience (its web address or store listings) appear only on that page.
 
 **App page.** Each app gets its own page with:
 
 - Icon, name, team, tagline and full description.
-- A prominent "Open" button to the production URL.
-- An info strip: award (if any), login (none), and a short data summary.
+- A prominent "Open" button to the production URL, or for a native app one button per store, with the phone's own store first.
+- An info strip: award (if any), install platforms for a native app, and a short data summary. No login information: some experiences validly open on a login screen.
 - Screenshots, and a video poster with a link to the video.
 - "Checked by CHI 2027": a compact row ("All 5 checks passed") that expands to the pass list.
 - Accessibility features.

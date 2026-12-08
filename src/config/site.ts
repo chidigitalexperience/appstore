@@ -1,9 +1,9 @@
 // Site wording that is not in the data: check titles and explanations,
 // award descriptions and home-page shelves.
 
-import type { Award, CheckId } from '../lib/data';
+import type { Award, ShownCheckId } from '../lib/data';
 
-export const SITE_NAME = 'CHI 2027 Apps';
+export const SITE_NAME = 'CHI 2027 Experiences';
 export const MAIN_SITE = 'https://chidigitalexperience.org/';
 export const CHI_SITE = 'https://chi2027.acm.org/';
 export const CONTACT = 'app@chi2027.acm.org';
@@ -13,18 +13,12 @@ export const CONTACT = 'app@chi2027.acm.org';
  * the one-line explanations shown on app pages. Keep them to what the checks
  * actually test: they must not claim more than the audit did.
  */
-export const CHECKS: Record<CheckId, { title: string; passed: string; failed: string; how: string }> = {
-  'no-login': {
-    title: 'Opens without a login',
-    passed: 'The app\u2019s address opened without sending us to a sign-in page.',
-    failed: 'The app\u2019s address sent us to a sign-in page when we checked.',
-    how: 'We open the app\u2019s address and check that it does not send you to a sign-in or account page.',
-  },
+export const CHECKS: Record<ShownCheckId, { title: string; passed: string; failed: string; how: string }> = {
   online: {
     title: 'Online',
-    passed: 'The app loaded when the checks ran.',
-    failed: 'The app did not load when the checks ran.',
-    how: 'We load the app\u2019s address in a browser and check that it responds. During CHI we also check every 30 minutes, and an app\u2019s page says so if the app is unavailable.',
+    passed: 'The experience loaded when the checks ran.',
+    failed: 'The experience did not load when the checks ran.',
+    how: 'We load the experience\u2019s address in a browser and check that it responds. During CHI we also check every 30 minutes, and an experience\u2019s page says so if it is unavailable.',
   },
   'open-source': {
     title: 'Open source',
@@ -36,7 +30,7 @@ export const CHECKS: Record<CheckId, { title: string; passed: string; failed: st
     title: 'Security scan',
     passed: 'Automated scanners checked the code and its libraries, and we reviewed what they found.',
     failed: 'The security scan raised problems that were not resolved when the checks ran.',
-    how: 'We run automated scanners that look for passwords or keys left in the code, libraries with known security problems, and risky code patterns. A chair reviews the results. Scanners only find known kinds of problem; they cannot show that an app is secure.',
+    how: 'We run automated scanners that look for passwords or keys left in the code, libraries with known security problems, and risky code patterns. A chair reviews the results. Scanners only find known kinds of problem; they cannot show that an experience is secure.',
   },
   'data-matches': {
     title: 'Data use matches the team\u2019s statement',
@@ -46,20 +40,20 @@ export const CHECKS: Record<CheckId, { title: string; passed: string; failed: st
   },
 };
 
-export const CHECK_ORDER: CheckId[] = ['no-login', 'online', 'open-source', 'security-scan', 'data-matches'];
+export const CHECK_ORDER: ShownCheckId[] = ['online', 'open-source', 'security-scan', 'data-matches'];
 
 export const AWARDS: Record<Award, { short: string; blurb: string }> = {
   'Best user experience': {
     short: 'User experience',
-    blurb: 'The app that was clearest and most pleasant to use.',
+    blurb: 'The experience that was clearest and most pleasant to use.',
   },
   'Most innovative': {
     short: 'Innovation',
-    blurb: 'The app with the freshest idea for the conference.',
+    blurb: 'The experience with the freshest idea for the conference.',
   },
   'Best for inclusion and accessibility': {
     short: 'Inclusion and accessibility',
-    blurb: 'The app that did most to include everyone at CHI.',
+    blurb: 'The experience that did most to include everyone at CHI.',
   },
 };
 
@@ -73,3 +67,10 @@ export const SHELVES: { title: string; audience: string }[] = [
 
 /** Label of the home filter for apps whose data never leaves the phone. */
 export const PHONE_ONLY_FILTER = 'Data stays on phone';
+
+/**
+ * The yellow "Test version" banner on builds made from fixtures/ or demo/.
+ * Off while reviewing the design. Turn it back on before a test build goes
+ * anywhere people might see it. Test builds stay noindex either way.
+ */
+export const SHOW_SAMPLE_BANNER = false;

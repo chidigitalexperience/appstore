@@ -10,7 +10,7 @@ const winners = AWARD_ORDER.flatMap((award) => apps.filter((a) => a.award === aw
 const shelves = SHELVES.map((s) => ({ ...s, apps: apps.filter((a) => a.audience.includes(s.audience)) })).filter(
   (s) => s.apps.length >= 2,
 );
-const count = (n: number) => `${n} ${n === 1 ? 'app' : 'apps'}`;
+const count = (n: number) => `${n} ${n === 1 ? 'experience' : 'experiences'}`;
 
 // A blank winner card for the browser to fill in if awards arrive while the
 // page is open. Built from the real component so the markup matches.
@@ -20,27 +20,22 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
 
 <Layout
   page="home"
-  description="Apps built for CHI 2027 attendees by the teams in the Digital Experience Competition. Open them on your phone."
+  description="Experiences built for CHI 2027 attendees by the teams in the Digital Experience Competition. Open them on your phone."
 >
   <header slot="header" class="home-header">
     <div class="brand-row">
       <a class="brand" href="/">
         <img src="/brand/chi2027-logo.svg" alt="CHI 2027" width="1280" height="520" class="logo" />
       </a>
-      <a class="about-link" href="/about/">About</a>
+      <a class="about-link" href="/about/">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        <span class="visually-hidden">About this site</span>
+      </a>
     </div>
-    <h1>Apps for CHI 2027</h1>
-    <p class="lede">Made by the teams in the Digital Experience Competition. Open them on your phone, no login needed.</p>
+    <h1>Experiences for CHI 2027</h1>
+    <p class="lede">Made by the teams in the Digital Experience Competition.</p>
   </header>
 
-  <div class="filters js-only" role="group" aria-label="Show apps for" data-filters>
-    <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
-    {audiences().map((label) => (
-      <button type="button" class="chip" aria-pressed="false" data-filter={`aud:${audienceKey(label)}`}>{label}</button>
-    ))}
-    <button type="button" class="chip" aria-pressed="false" data-filter="phone">{PHONE_ONLY_FILTER}</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="award" data-award-filter hidden={winners.length === 0}>Award winners</button>
-  </div>
 
   <section class="winners" aria-labelledby="winners-h" data-winners hidden={winners.length === 0}>
     <div class="section-head">
@@ -62,7 +57,8 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
       <div class="section-head section-head-row">
         <h2 id={`shelf-${audienceKey(shelf.audience)}`}>{shelf.title}</h2>
         <a class="see-all" href={`?for=${audienceKey(shelf.audience)}#all`} data-see-all={`aud:${audienceKey(shelf.audience)}`}>
-          See all<span class="visually-hidden"> apps for {shelf.audience.toLowerCase()}</span>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+          <span class="visually-hidden">See all experiences for {shelf.audience.toLowerCase()}</span>
         </a>
       </div>
       <ul class="shelf-list">
@@ -80,46 +76,60 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
 
   <section class="all" aria-labelledby="all-h" id="all" tabindex="-1">
     <div class="section-head section-head-row">
-      <h2 id="all-h">All apps</h2>
+      <h2 id="all-h">All experiences</h2>
       <p class="muted small" aria-live="polite" data-count>{count(apps.length)}</p>
+    </div>
+    <div class="filter js-only">
+      <label for="filter-select">Showing</label>
+      <span class="select-wrap">
+        <select id="filter-select" data-filter-select>
+          <option value="all">All</option>
+          {audiences().map((label) => <option value={`aud:${audienceKey(label)}`}>{label}</option>)}
+          <option value="phone">{PHONE_ONLY_FILTER}</option>
+          {winners.length > 0 && <option value="award">Award winners</option>}
+        </select>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </span>
     </div>
     <ul class="app-list" data-app-list>
       {apps.map((app) => <AppRow app={app} />)}
     </ul>
-    <p class="muted empty" data-empty hidden>No apps match. Choose “All” to see every app.</p>
+    <p class="muted empty" data-empty hidden>No experiences match. Choose “All” to see every app.</p>
   </section>
 </Layout>
 
 <style>
-  .home-header { padding: 1rem 1rem 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  /* The submission site's cityscape (web/public/brand) along the bottom of the
+     header, cropped to the city centre as on chidigitalexperience.org. Its
+     transparent sky leaves the text on white, so contrast is unchanged. */
+  .home-header {
+    padding: 1rem 1rem 11rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    background: url('/brand/chi2027-cityscape.svg') center bottom / auto 10rem no-repeat;
+  }
   .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .brand { display: inline-flex; border-radius: var(--radius); }
   .logo { width: 7.5rem; height: auto; display: block; }
-  .about-link { min-height: var(--target); display: inline-flex; align-items: center; padding: 0 0.25rem; font-weight: 700; }
+  .about-link {
+    min-width: var(--target); min-height: var(--target);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-right: -0.625rem; /* the icon lines up with the page edge, the target stays 44 px */
+    border-radius: 999px; color: var(--color-navy);
+  }
+  .about-link:hover { background: var(--color-bg-alt); }
   h1 { font-size: 1.6rem; }
   .lede { color: var(--color-text-muted); }
 
-  .filters {
-    display: flex; gap: 0.5rem; overflow-x: auto;
-    padding: 0.75rem 1rem 0.5rem;
-    scrollbar-width: thin;
-  }
-  .chip {
-    flex-shrink: 0;
-    min-height: var(--target);
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--color-control);
-    background: #fff; color: var(--color-text);
-    font: inherit; font-size: 0.9rem; font-weight: 600;
-    cursor: pointer;
-  }
-  .chip[aria-pressed='true'] { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
-  .chip[aria-pressed='true']::before { content: '✓ '; }
 
   .section-head { padding: 0 1rem; display: flex; flex-direction: column; gap: 0.1rem; }
   .section-head-row { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
-  .see-all { min-height: var(--target); display: inline-flex; align-items: center; font-weight: 700; font-size: 0.95rem; }
+  .see-all {
+    min-width: var(--target); min-height: var(--target);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-right: -0.625rem;
+    border-radius: 999px; color: var(--color-navy);
+  }
+  .see-all:hover { background: var(--color-bg-alt); }
 
   .winners, .shelf { padding-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
   .shelf-list {
@@ -136,6 +146,21 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
   .all { padding: 1.5rem 0 0; }
   .all:focus { outline: none; }
   .app-list { list-style: none; margin: 0.25rem 0 0; padding: 0 1rem; }
+  .filter { padding: 0.5rem 1rem 0.25rem; display: flex; align-items: center; gap: 0.75rem; }
+  .filter label { color: var(--color-text-muted); font-size: 0.9375rem; }
+  .select-wrap { position: relative; display: inline-flex; color: var(--color-navy); }
+  .select-wrap svg { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .filter select {
+    appearance: none; -webkit-appearance: none;
+    min-height: var(--target); max-width: 100%;
+    padding: 0 2.75rem 0 0.875rem;
+    border: 1px solid var(--color-control); border-radius: 10px;
+    background: var(--color-bg); color: var(--color-navy);
+    font: inherit; font-size: 1rem; font-weight: 600; /* 16 px stops iOS zooming in */
+    cursor: pointer;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out;
+  }
+  .filter select:hover { border-color: var(--color-navy); background: var(--color-bg-alt); }
   .empty { padding: 1rem; }
 </style>
 
@@ -144,6 +169,10 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
   .winner-list {
     list-style: none; margin: 0; padding: 0 1rem 0.25rem;
     display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+    /* Keeps anything absolutely positioned inside a card within the scroller,
+       so it cannot widen the whole page. */
+    position: relative;
+    padding-block: 0.25rem; /* room for the focus ring */
   }
   .winner {
     flex: 0 0 auto; width: min(20rem, 82vw);
@@ -151,8 +180,14 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
     border: 1px solid var(--color-border); border-radius: 1.25rem; overflow: hidden;
     display: flex; flex-direction: column; background: #fff;
   }
+  /* One link per card, to the experience's page. The ring goes on the card,
+     because the card clips anything drawn outside it. */
+  .winner-link { flex: 1 1 auto; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .winner-link:focus-visible { outline: none; }
+  .winner:has(.winner-link:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .winner-link:hover .winner-name { text-decoration: underline; }
   .winner-banner {
-    background: var(--color-navy); color: #fff; text-decoration: none;
+    background: var(--color-navy); color: #fff;
     padding: 1.1rem 1.1rem 1.25rem; min-height: 11rem;
     display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
     position: relative; overflow: hidden;
@@ -163,8 +198,6 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
     width: 9rem; height: 4rem; border: 0.35rem solid var(--color-coral);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-bottom: 0; opacity: 0.9;
   }
-  .winner-banner:hover { color: #fff; }
-  .winner-banner:focus-visible { outline-offset: -5px; }
   .winner-badge {
     align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem;
     background: var(--color-yellow); color: var(--color-navy);
@@ -176,4 +209,5 @@ const awardBlurbs = Object.fromEntries(AWARD_ORDER.map((a) => [a, AWARDS[a].blur
   .winner-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .winner-name { font-weight: 700; color: var(--color-navy); }
   .winner-team { font-size: 0.85rem; color: var(--color-text-muted); }
+  .winner-chev { flex-shrink: 0; color: var(--color-navy); }
 </style>

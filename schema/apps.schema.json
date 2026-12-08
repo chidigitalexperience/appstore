@@ -51,6 +51,10 @@
         "screenshots", "audience", "team", "repo", "accessibility", "ai", "data",
         "checks", "award"
       ],
+      "anyOf": [
+        { "properties": { "url": { "type": "string" } } },
+        { "required": ["stores"], "properties": { "stores": { "minItems": 1 } } }
+      ],
       "properties": {
         "id": {
           "description": "Judgekit entry ID. The app page lives at /apps/{lower-case id}/ and never moves.",
@@ -73,7 +77,37 @@
           "description": "Square, at least 512 px.",
           "allOf": [{ "$ref": "#/$defs/mediaPath" }, { "pattern": "^icons/" }]
         },
-        "url": { "description": "Production URL.", "$ref": "#/$defs/httpsUrl" },
+        "url": {
+          "description": "Production URL of a web app, opened in the phone's browser. Null for a native app, which has store links instead.",
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/httpsUrl" }]
+        },
+        "stores": {
+          "description": "App-store links for a native app, at most one per store. Optional, so exports from before native apps still validate. Native apps get the code checks only (open-source, security-scan, data-matches): there is no online check and no live monitoring, because store review is too slow for changes during CHI.",
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["store", "url"],
+                "properties": {
+                  "store": { "const": "App Store" },
+                  "url": { "type": "string", "format": "uri", "pattern": "^https://apps\\.apple\\.com/" }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["store", "url"],
+                "properties": {
+                  "store": { "const": "Google Play" },
+                  "url": { "type": "string", "format": "uri", "pattern": "^https://play\\.google\\.com/store/apps/" }
+                }
+              }
+            ]
+          }
+        },
         "video": {
           "type": "object",
           "additionalProperties": false,
@@ -199,7 +233,10 @@
                 "additionalProperties": false,
                 "required": ["id", "passed"],
                 "properties": {
-                  "id": { "enum": ["no-login", "online", "open-source", "security-scan", "data-matches"] },
+                  "id": {
+                    "description": "no-login is still accepted from judgekit but the site does not show it: some experiences validly open on a login screen.",
+                    "enum": ["no-login", "online", "open-source", "security-scan", "data-matches"]
+                  },
                   "passed": { "type": "boolean" }
                 }
               }

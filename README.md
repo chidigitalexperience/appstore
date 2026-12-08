@@ -66,9 +66,10 @@ bump `revision` on a take-down too.
   "Sent". The filter matches apps whose rows are all `phone`, including apps
   that collect nothing.
 - **Checks** wording lives in `src/config/site.ts`, keyed by check `id`, with a
-  passed and a failed explanation each. A failed check is shown as "4 of 5
+  passed and a failed explanation each. A failed check is shown as "3 of 4
   checks passed" with the item marked "Not passed".
-- **Login: None** appears only if the `no-login` check passed.
+- **Login:** the site does not show the `no-login` check or any login
+  information, because some experiences validly open on a login screen.
 - **Team members:** the export includes only people who opted in; there is no
   opt-in flag in the data. With no members listed, the page says the team chose
   not to be listed.

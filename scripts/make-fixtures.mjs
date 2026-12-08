@@ -11,7 +11,7 @@
 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeDataset, passAll } from './lib/fake-dataset.mjs';
+import { writeDataset, passAll, codeChecks } from './lib/fake-dataset.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
 
@@ -45,6 +45,8 @@ const apps = [
       { item: 'Saved routes', handling: 'On your phone only', where: 'phone' },
       { item: 'Step-free preference', handling: 'On your phone only', where: 'phone' }
     ],
+    // On the web and in both stores.
+    stores: ['App Store', 'Google Play'], web: true,
     checks: passAll(), shots: 3, poster: true, mp4: false,
     award: 'Best for inclusion and accessibility'
   },
@@ -81,7 +83,9 @@ const apps = [
     accessibility: 'Single-column checklist with large tap targets. Supports dark mode and reduced motion.',
     ai: 'No AI or LLM components.',
     data: [],
-    checks: passAll(), shots: 3, poster: true, mp4: true, award: null
+    // A native app on one store.
+    stores: ['App Store'],
+    checks: codeChecks(), shots: 3, poster: true, mp4: true, award: null
   },
   {
     id: 'DX-904', name: 'Meet Halfway', color: '#6c3483', letter: 'M',
@@ -90,14 +94,16 @@ const apps = [
     description: 'This is a sample entry for developing the showcase. It is not a real app.\n\nSave a few papers you like and Meet Halfway suggests authors with similar work who are at the conference, with a session where you could catch them.',
     audience: ['First-timers', 'Students'],
     team: { name: 'Example Team Delta', country: 'Germany', members: [] },
-    repo: { url: 'https://example.com/git/example-team-delta/meet-halfway', licence: 'GPL-3.0-only', libraries: ['Svelte', 'A hosted embedding model'] },
+    repo: { url: 'https://example.com/git/example-team-delta/meet-halfway', licence: 'GPL-3.0-only', libraries: ['SwiftUI', 'Jetpack Compose', 'A hosted embedding model'] },
     accessibility: 'Suggestions are a list of cards with headings, so screen reader users can jump between people.',
     ai: 'Uses a hosted embedding model to compare paper abstracts from the public programme feed. Your saved papers are sent to the model provider to be compared.',
     data: [
       { item: 'Saved papers', handling: 'Sent to the model provider to find matches', where: 'third-party' },
       { item: 'Saved papers', handling: 'Stored on your phone', where: 'phone' }
     ],
-    checks: passAll(['security-scan']), shots: 3, poster: true, mp4: false,
+    // A native app on both stores, and an award winner.
+    stores: ['App Store', 'Google Play'],
+    checks: codeChecks(['security-scan']), shots: 3, poster: true, mp4: false,
     award: 'Most innovative'
   },
   {
@@ -176,7 +182,7 @@ writeDataset(root, apps, {
   lastRun: '2027-04-20',
   status: {
     generatedAt: '2027-05-12T09:00:00-04:00',
-    apps: Object.fromEntries(apps.map((a) => [a.id, { online: a.id !== 'DX-906', listed: a.id !== 'DX-908' }]))
+    apps: Object.fromEntries(apps.map((a) => [a.id, { online: a.stores && !a.web ? null : a.id !== 'DX-906', listed: a.id !== 'DX-908' }]))
   }
 });
 console.log(`Wrote ${apps.length} fixture entries to ${root}`);

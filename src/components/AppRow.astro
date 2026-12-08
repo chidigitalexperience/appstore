@@ -1,7 +1,7 @@
 ---
 import AppIcon from './AppIcon.astro';
-import OpenButton from './OpenButton.astro';
 import { appPath, audienceKey, dataStaysOnPhone, type App } from '../lib/data';
+import { platformsLabel } from '../lib/open';
 
 interface Props {
   app: App;
@@ -21,9 +21,12 @@ const { app } = Astro.props;
     <span class="row-text">
       <span class="row-name">{app.name}</span>
       <span class="row-tagline">{app.tagline}</span>
+      {app.stores?.length ? (
+        <span class="row-platform">{app.url ? 'Also an ' : ''}{platformsLabel(app)} app</span>
+      ) : null}
     </span>
+    <svg class="row-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
   </a>
-  <OpenButton app={app} variant="outline" />
 </li>
 
 <style>
@@ -39,9 +42,10 @@ const { app } = Astro.props;
     color: inherit; text-decoration: none;
     border-radius: var(--radius);
   }
-  .row-text { min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+  .row-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
   .row-name { font-weight: 700; color: var(--color-navy); }
   .row-link:hover .row-name { text-decoration: underline; }
   .row-tagline { font-size: 0.875rem; line-height: 1.35; color: var(--color-text-muted); }
-  .row :global(.btn), .row :global(.unavailable) { flex-shrink: 0; }
+  .row-platform { font-size: 0.8125rem; line-height: 1.35; color: var(--color-text-muted); font-weight: 600; }
+  .row-chev { flex-shrink: 0; color: var(--color-navy); }
 </style>

@@ -1,30 +1,62 @@
 ---
-// The "Open" link to an app's production URL. Its twin, hidden at build time,
-// is shown instead by the status check when the app is down, so people are
-// not sent to a dead link. Without JavaScript, only the link appears.
+// The links that take someone to an experience. Used only on the
+// experience's own page: lists and winner cards link to that page, never to
+// the experience directly.
+//
+// Every link is shown: "Open" (or "Open in your browser" when there are store
+// links too) first, then one button per store, the phone's own store first
+// once the browser knows which phone it is on.
+//
+// The web link (data-open-for) is hidden by the status check when the web app
+// is down or the experience is taken down; store links (data-store-for) only
+// when it is taken down, since the store keeps working. The "unavailable"
+// note shows in their place. Without JavaScript, only the links appear.
 import type { App } from '../lib/data';
+import { storesOf } from '../lib/open';
 
 interface Props {
   app: App;
-  variant?: 'primary' | 'outline';
-  long?: boolean;
 }
-const { app, variant = 'primary', long = false } = Astro.props;
+const { app } = Astro.props;
+const stores = storesOf(app);
+// With store links too, a web outage leaves the stores working, so it gets its
+// own wording; the status check picks which one shows.
+const both = Boolean(app.url && stores.length);
 ---
 
 <span class="open-wrap">
-  <a class={`btn btn-${variant}`} href={app.url} data-open-for={app.id}>
-    Open<span class="visually-hidden"> {app.name}</span>
-  </a>
-  <span class="unavailable" data-down-for={app.id} hidden>
-    {long ? (
-      <span>Currently unavailable. Please try again later.</span>
-    ) : (
-      <span>Unavailable<span class="visually-hidden">: {app.name} is currently unavailable</span></span>
+  <span class:list={['open-links', stores.length === 2 && 'two-stores']}>
+    {app.url && (
+      <a class="btn btn-primary" href={app.url} data-open-for={app.id} data-open="web">
+        {stores.length ? 'Open in your browser' : 'Open'}<span class="visually-hidden">: {app.name}</span>
+      </a>
     )}
+    {stores.map((s, i) => (
+      <a
+        class={`btn store-btn ${!app.url && i === 0 ? 'btn-primary' : 'btn-outline'}`}
+        href={s.url}
+        data-store-for={app.id}
+        data-open={s.store}
+      >
+        <span class="store-pre">Get it on</span>{' '}<span class="store-name">{s.store}</span>
+        <span class="visually-hidden">: {app.name}</span>
+      </a>
+    ))}
+  </span>
+  <span class="unavailable" data-down-for={app.id} hidden>
+    <span data-down-all>Currently unavailable. Please try again later.</span>
+    {both && <span data-down-web hidden>The browser version is unavailable right now. Please try again later.</span>}
   </span>
 </span>
 
 <style>
   .open-wrap { display: contents; }
+  /* Full-width buttons: the web link on its own row, two store buttons side
+     by side at equal width, a single store button on its own row. */
+  .open-links { display: grid; grid-template-columns: 1fr; gap: 0.5rem; width: 100%; }
+  .open-links.two-stores { grid-template-columns: 1fr 1fr; }
+  .open-links.two-stores > [data-open='web'] { grid-column: 1 / -1; }
+  .store-btn { flex-direction: column; gap: 0; padding-block: 0.375rem; }
+  .store-pre { font-size: 0.75rem; font-weight: 500; line-height: 1.2; }
+  .store-name { font-size: 1rem; line-height: 1.2; }
 </style>
